@@ -74,10 +74,7 @@ export function ActivityTimeline({
       aria-label={UI_MESSAGES.DASHBOARD.ROUTINE_SECTION_TITLE}
       className={isEditMode ? 'flex h-full min-h-0 flex-col' : ''}
     >
-      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="font-display text-lg font-extrabold text-content sm:text-xl">
-          {UI_MESSAGES.DASHBOARD.ROUTINE_SECTION_TITLE}
-        </h2>
+      <div className="mb-4 flex justify-end">
         <TimelineActions
           isEditMode={isEditMode}
           onEnterEdit={onEnterEdit}

@@ -71,7 +71,7 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
           className={
             mode === 'edit'
               ? 'flex h-full min-h-0 flex-col lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-8'
-              : 'space-y-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-8 lg:space-y-0'
+              : 'space-y-1 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6 lg:space-y-0'
           }
         >
           <div
