@@ -1,14 +1,15 @@
 # Daystack: Spesifikasi
 
-- **Versi Document**: 0.15 (*draf*)
-- **Versi App** : 1.3.3
-- **Updated** : 26 November 2026
+- **Versi Document**: 0.16 (*draf*)
+- **Versi App** : 1.3.4
+- **Updated** : 29 November 2026
 - **Platform** : Web responsif dengan pendekatan mobile-first.
 - **Bahasa Antarmuka** : Indonesia
 - **Tech Stack**
-    1. **Frontend** : Vite, React, TypeScript, Tailwind CSS, daisyUI, React Hook Form, React Router, dnd-kit
+    1. **Frontend** : Vite, React, TypeScript, Tailwind CSS, daisyUI, React Hook Form, React Router, dnd-kit, Lucide React, Supabase JS (`@supabase/supabase-js`), vite-plugin-pwa
     2. **Backend :** Supabase
-    3. **Deployment** : Vercel
+    3. **App Server** : Express
+    4. **Deployment** : Vercel
 
 ---
 
@@ -60,6 +61,7 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 - F-09 Decision Block
 - F-10 Condition Block
 - F-11 Push notifikasi dan reminder
+- F-13 Penambahan beberapa Activity sekaligus
 
 ---
 
@@ -100,7 +102,7 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 - Pengguna dapat menambah Activity.
 - Pengguna dapat mengubah Activity.
 - Pengguna dapat menghapus Activity.
-- Form Add harus memuat semua field Activity.
+- Form Add harus memuat Nama dan Jam mulai. Nilai isCompleted diinisialisasi `false` saat Activity dibuat dan diubah terpisah melalui checklist.
 - Pada Default Activity, hanya Nama yang wajib diisi. Field lain dapat dikosongkan.
 - Form harus menolak pengiriman bila Nama kosong.
 - Nama Activity dibatasi maksimal 120 karakter.
@@ -140,6 +142,10 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 - Pengguna dapat menghapus beberapa Activity yang dipilih sekaligus.
 - Pengguna dapat menghapus semua Activity melalui tombol Clear All.
 - Nama Activity harus memiliki panjang maksimal 120 karakter.
+
+#### F-13 Penambahan beberapa Activity sekaligus
+
+- Pengguna dapat menambahkan hingga 10 Activity melalui satu form.
 
 ---
 
