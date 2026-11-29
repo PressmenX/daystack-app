@@ -1,11 +1,12 @@
 import { ArrowLeft, Check, Trash2 } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { APP_BRAND_UPPER, APP_VERSION } from "../../constants/appConstants";
 import { UI_MESSAGES } from "../../constants/messages";
 import type { AuthUser } from "../common.types";
 import { AppHeaderAccountMenu } from "./AppHeaderAccountMenu";
 
 interface AppHeaderProps {
-  title: string;
+  dateLabel: string;
   user: AuthUser;
   onLogout: () => Promise<void>;
   isEditMode: boolean;
@@ -17,7 +18,7 @@ interface AppHeaderProps {
 }
 
 export function AppHeader({
-  title,
+  dateLabel,
   user,
   onLogout,
   isEditMode,
@@ -88,9 +89,10 @@ export function AppHeader({
                       v{APP_VERSION}
                     </span>
                   </div>
-                  <h1 className="truncate font-display text-base font-bold text-content sm:text-lg">
-                    {title}
-                  </h1>
+                  <div className="flex items-center gap-1 text-xs font-semibold text-content-muted">
+                    <Calendar className="h-3.5 w-3.5 text-warning" />
+                    <span>{dateLabel}</span>
+                  </div>
                 </div>
               </div>
             </div>

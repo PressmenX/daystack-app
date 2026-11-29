@@ -1,4 +1,3 @@
-import { Calendar } from 'lucide-react';
 import type { AuthUser } from '../../../common/common.types';
 import { AppHeader } from '../../../common/components/AppHeader';
 import { ConfirmModal } from '../../../common/components/ConfirmModal';
@@ -46,11 +45,7 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
       }`}
     >
       <AppHeader
-        title={
-          mode === 'edit'
-            ? ''
-            : UI_MESSAGES.HEADER.TODAY
-        }
+        dateLabel={formatIndonesianDate()}
         user={user}
         onLogout={onLogout}
         isEditMode={mode === 'edit'}
@@ -86,17 +81,6 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
                 : 'space-y-5 lg:sticky lg:top-24 lg:col-span-5'
             }
           >
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-medium text-content-muted">
-                <Calendar className="h-3.5 w-3.5 text-warning" />
-                <span>{formatIndonesianDate()}</span>
-              </div>
-              <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-content sm:text-3xl">
-                {UI_MESSAGES.DASHBOARD.GREETING_PREFIX} {user.name}{' '}
-                <span aria-hidden="true">👋</span>
-              </h2>
-            </div>
-
             <ProgressCard
               progress={routine.progress}
               isMutating={routine.isMutating}
