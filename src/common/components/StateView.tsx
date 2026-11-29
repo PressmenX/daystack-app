@@ -3,10 +3,12 @@ import { UI_MESSAGES } from "../../constants/messages";
 
 interface LoadingStateProps {
   message?: string;
+  isEditMode?: boolean;
 }
 
 export function TimelineLoadingState({
   message = UI_MESSAGES.STATES.LOADING,
+  isEditMode = false,
 }: LoadingStateProps) {
   return (
     <div aria-busy="true" aria-label={message}>
@@ -14,28 +16,45 @@ export function TimelineLoadingState({
         {[0, 1, 2].map((item) => (
           <li
             key={item}
-            className="relative flex items-stretch gap-3.5 sm:gap-4"
+            className="relative mb-1 flex items-stretch gap-0"
           >
-            <div className="relative flex w-6 shrink-0 flex-col items-center">
-              <div
-                className={`w-0.5 flex-1 ${
-                  item === 0 ? "bg-transparent" : "bg-surface-muted"
-                }`}
-              />
-              <div className="skeleton relative z-10 h-4 w-4 shrink-0 rounded-full" />
-              <div
-                className={`w-0.5 flex-1 ${
-                  item === 2 ? "bg-transparent" : "bg-surface-muted"
-                }`}
-              />
+            <div className="relative flex w-6 shrink-0 items-center justify-end">
+              <div className="relative flex h-full w-6 shrink-0 flex-col items-center">
+                <div
+                  className={`w-0.75 flex-1 ${
+                    item === 0 ? "bg-transparent" : "bg-surface-muted"
+                  }`}
+                />
+                <div
+                  className={`skeleton relative z-10 shrink-0 rounded-full ${
+                    item === 1 ? "h-5 w-5" : "h-4 w-4"
+                  }`}
+                />
+                <div
+                  className={`w-0.75 flex-1 ${
+                    item === 2 ? "bg-transparent" : "bg-surface-muted"
+                  }`}
+                />
+              </div>
             </div>
 
-            <div className="mb-3 flex min-w-0 flex-1 items-center justify-between gap-3 rounded-2xl border border-border/80 bg-surface px-4 py-3.5">
-              <div className="min-w-0 flex-1 space-y-2">
-                <div className="skeleton h-3 w-14 rounded" />
+            <div className="flex min-h-11 min-w-0 flex-1 items-stretch gap-1">
+              <div className="flex min-w-0 flex-1 items-center px-2 py-1">
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1 flex items-center gap-2">
+                    <div className="skeleton h-3 w-8 rounded" />
+                  </div>
+                  <div
+                    className={`skeleton h-4 rounded ${
+                      item === 1 ? "w-36" : "w-44"
+                    }`}
+                  />
+                </div>
+              </div>
+              <div className="flex h-11 w-11 shrink-0 self-center items-center justify-center">
                 <div
-                  className={`skeleton h-4 rounded ${
-                    item === 1 ? "w-36" : "w-44"
+                  className={`skeleton ${
+                    isEditMode ? "h-5 w-5 rounded-xl" : "h-8 w-8 rounded-full"
                   }`}
                 />
               </div>

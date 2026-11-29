@@ -84,6 +84,7 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
             <ProgressCard
               progress={routine.progress}
               isMutating={routine.isMutating}
+              isLoading={routine.isLoading}
               onClearAll={() => controller.setClearAllConfirmOpen(true)}
             />
           </div>

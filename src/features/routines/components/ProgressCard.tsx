@@ -5,23 +5,48 @@ interface ProgressCardProps {
   progress: RoutineProgress;
   isMutating: boolean;
   onClearAll: () => void;
+  isLoading: boolean;
 }
 
 export function ProgressCard({
   progress,
   isMutating,
   onClearAll,
+  isLoading,
 }: ProgressCardProps) {
   const { completedCount, totalCount, percentage, remainingCount } = progress;
 
   const isAllCompleted = totalCount > 0 && remainingCount === 0;
+  const cardClass = `relative overflow-hidden rounded-2xl border border-border/80 p-3 shadow-sm transition-colors sm:p-4 ${
+    isAllCompleted ? "bg-brand" : "bg-surface"
+  }`;
+
+  if (isLoading) {
+    return (
+      <section
+        aria-label={UI_MESSAGES.DASHBOARD.PROGRESS_KICKER}
+        aria-busy="true"
+        className={cardClass}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-brand/10"
+        />
+        <div className="relative">
+          <div className="flex items-center justify-between gap-3">
+            <div className="skeleton h-3 w-28 rounded" />
+            <div className="skeleton h-3 w-16 rounded" />
+          </div>
+          <div className="skeleton mt-3 h-5 w-full rounded-full" />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
       aria-label={UI_MESSAGES.DASHBOARD.PROGRESS_KICKER}
-      className={`relative overflow-hidden rounded-2xl border border-border/80 p-3 shadow-sm transition-colors sm:p-4 ${
-        isAllCompleted ? "bg-brand" : "bg-surface"
-      }`}
+      className={cardClass}
     >
       <div
         aria-hidden="true"

@@ -82,7 +82,7 @@ export function ActivityTimeline({
         />
       </div>
 
-      {isLoading ? <TimelineLoadingState /> : null}
+      {isLoading ? <TimelineLoadingState isEditMode={isEditMode} /> : null}
 
       {!isLoading && error ? (
         <TimelineErrorState message={error} onRetry={onRetry} />
