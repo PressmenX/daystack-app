@@ -21,8 +21,8 @@ export function TimelineActions({
       <div className="hidden items-center gap-2 lg:flex">
         <button
           type="button"
-          aria-label={UI_MESSAGES.DASHBOARD.EDIT_BUTTON}
-          title={UI_MESSAGES.DASHBOARD.EDIT_BUTTON}
+          aria-label="Edit"
+          title="Edit"
           onClick={onEnterEdit}
           className="flex h-12 w-12 items-center justify-center rounded-full border border-brand bg-brand text-brand-content shadow-lg ring-2 ring-brand/30 transition-colors hover:brightness-110 focus-visible:outline-2 focus-visible:outline-brand"
         >
@@ -34,15 +34,15 @@ export function TimelineActions({
           className="btn min-h-10.5 rounded-xl border-none bg-neutral px-4 text-sm font-semibold text-neutral-content hover:bg-neutral"
         >
           <Plus className="h-4 w-4" />
-          <span>{UI_MESSAGES.DASHBOARD.ADD_BUTTON}</span>
+          <span>{UI_MESSAGES.ACTIVITY.ADD_ACTION}</span>
         </button>
       </div>
 
       <div className="fixed bottom-6 right-5 z-30 flex flex-col items-center gap-3 lg:hidden">
         <button
           type="button"
-          aria-label={UI_MESSAGES.DASHBOARD.EDIT_BUTTON}
-          title={UI_MESSAGES.DASHBOARD.EDIT_BUTTON}
+          aria-label="Edit"
+          title="Edit"
           onClick={onEnterEdit}
           className="flex h-12 w-12 items-center justify-center rounded-full border border-brand bg-brand text-brand-content shadow-lg ring-2 ring-brand/30 transition-colors hover:brightness-110 focus-visible:outline-2 focus-visible:outline-brand"
         >
@@ -51,7 +51,7 @@ export function TimelineActions({
         <button
           type="button"
           onClick={onAdd}
-          aria-label={UI_MESSAGES.DASHBOARD.ADD_BUTTON}
+          aria-label={UI_MESSAGES.ACTIVITY.ADD_ACTION}
           className="flex h-14 w-14 items-center justify-center rounded-full bg-neutral text-neutral-content shadow-xl transition-transform hover:scale-105 active:scale-95"
         >
           <Plus className="h-6 w-6 stroke-[2.5]" />

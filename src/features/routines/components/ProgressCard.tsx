@@ -24,7 +24,7 @@ export function ProgressCard({
   if (isLoading) {
     return (
       <section
-        aria-label={UI_MESSAGES.DASHBOARD.PROGRESS_KICKER}
+        aria-label={UI_MESSAGES.DASHBOARD.ROUTINE_SECTION_TITLE}
         aria-busy="true"
         className={cardClass}
       >
@@ -45,7 +45,7 @@ export function ProgressCard({
 
   return (
     <section
-      aria-label={UI_MESSAGES.DASHBOARD.PROGRESS_KICKER}
+      aria-label={UI_MESSAGES.DASHBOARD.ROUTINE_SECTION_TITLE}
       className={cardClass}
     >
       <div
@@ -60,7 +60,7 @@ export function ProgressCard({
               isAllCompleted ? "text-white/70" : "text-content-muted"
             }`}
           >
-            {UI_MESSAGES.DASHBOARD.PROGRESS_KICKER}
+            {UI_MESSAGES.DASHBOARD.ROUTINE_SECTION_TITLE}
           </p>
           <div className="flex shrink-0 items-center gap-2">
             <span
@@ -68,14 +68,14 @@ export function ProgressCard({
                 isAllCompleted ? "text-white" : "text-content-secondary"
               }`}
             >
-              {completedCount}/{totalCount} {UI_MESSAGES.DASHBOARD.COMPLETED_LABEL}
+              {completedCount}/{totalCount} Selesai
             </span>
           </div>
         </div>
 
         <div
           role="progressbar"
-          aria-label={UI_MESSAGES.DASHBOARD.PROGRESS_KICKER}
+          aria-label={UI_MESSAGES.DASHBOARD.ROUTINE_SECTION_TITLE}
           aria-valuenow={percentage}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -109,8 +109,8 @@ export function ProgressCard({
               className="btn btn-xs min-h-7 rounded-lg border border-white bg-transparent px-2 text-white shadow-none hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isMutating
-                ? "Menghapus..."
-                : UI_MESSAGES.DASHBOARD.CLEAR_ALL}
+                ? UI_MESSAGES.ACTIVITY.DELETING
+                : "Hapus Semua Tugas"}
             </button>
           </div>
         ) : null}

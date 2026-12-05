@@ -6,13 +6,6 @@ import {
 } from '../../lib/supabase';
 import type { Activity, ActivityFormValues } from './routine.types';
 
-interface CreateActivityInput {
-  routineId: string;
-  userId: string;
-  position: number;
-  values: ActivityFormValues;
-}
-
 interface CreateActivitiesInput {
   routineId: string;
   userId: string;
@@ -47,31 +40,6 @@ export const activityService = {
       throw new Error(error?.message || 'Gagal menambah aktivitas.');
     }
     return data as Activity[];
-  },
-
-  async createActivity(input: CreateActivityInput): Promise<Activity> {
-    const cleanName = input.values.name.trim();
-    const cleanTime = input.values.start_time.trim() || null;
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
-    const { data, error } = await supabase
-      .from(SUPABASE_TABLES.ACTIVITIES)
-      .insert({
-        routine_id: input.routineId,
-        user_id: input.userId,
-        name: cleanName,
-        start_time: cleanTime,
-        is_completed: false,
-        position: input.position,
-      })
-      .select('*')
-      .single();
-
-    if (error || !data) {
-      throw new Error(error?.message || 'Gagal menambah aktivitas.');
-    }
-    return data as Activity;
   },
 
   async updateActivity(input: UpdateActivityInput): Promise<Activity> {

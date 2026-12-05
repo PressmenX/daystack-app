@@ -1,17 +1,7 @@
 import type { User } from '@supabase/supabase-js';
 import type { AuthUser } from '../../common/common.types';
-import {
-  DEFAULT_GLOBAL_ROUTINE_NAME,
-  ROUTINE_KIND,
-  ROUTINE_MODE,
-  SUPABASE_TABLES,
-} from '../../constants/appConstants';
 import { UI_MESSAGES } from '../../constants/messages';
-import {
-  isSupabaseConfigured,
-  supabase,
-  SUPABASE_CONFIG_ERROR,
-} from '../../lib/supabase';
+import { isSupabaseConfigured, supabase, SUPABASE_CONFIG_ERROR } from '../../lib/supabase';
 import type {
   LoginCredentials,
   RegisterCredentials,
@@ -22,41 +12,12 @@ function mapSupabaseUser(user: User): AuthUser {
     typeof user.user_metadata?.name === 'string'
       ? user.user_metadata.name.trim()
       : '';
-  const fallbackName = user.email?.split('@')[0] || UI_MESSAGES.DASHBOARD.DEFAULT_USER_NAME;
+  const fallbackName = user.email?.split('@')[0] || 'Pengguna';
   return {
     id: user.id,
     email: user.email || '',
     name: metadataName || fallbackName,
   };
-}
-
-async function ensureSupabaseGlobalRoutine(userId: string): Promise<void> {
-  if (!supabase) {
-    return;
-  }
-  const { data: existing, error: fetchError } = await supabase
-    .from(SUPABASE_TABLES.ROUTINES)
-    .select('id')
-    .eq('user_id', userId)
-    .eq('kind', ROUTINE_KIND.GLOBAL)
-    .maybeSingle();
-
-  if (fetchError) {
-    throw new Error(fetchError.message);
-  }
-  if (!existing) {
-    const { error: insertError } = await supabase
-      .from(SUPABASE_TABLES.ROUTINES)
-      .insert({
-        user_id: userId,
-        name: DEFAULT_GLOBAL_ROUTINE_NAME,
-        kind: ROUTINE_KIND.GLOBAL,
-        mode: ROUTINE_MODE.CHECKLIST,
-      });
-    if (insertError) {
-      throw new Error(insertError.message);
-    }
-  }
 }
 
 export const authService = {
@@ -91,7 +52,6 @@ export const authService = {
         throw new Error(sessionError.message);
       }
     }
-    await ensureSupabaseGlobalRoutine(data.user.id);
     return mapSupabaseUser(data.user);
   },
 
@@ -119,7 +79,6 @@ export const authService = {
       if (sessionError) {
         throw new Error(sessionError.message);
       }
-      await ensureSupabaseGlobalRoutine(data.user.id);
     }
     return mapSupabaseUser(data.user);
   },

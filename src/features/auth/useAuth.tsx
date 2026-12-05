@@ -76,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const loggedUser = await authService.login(credentials);
         setUser(loggedUser);
-        showToast(UI_MESSAGES.AUTH.LOGIN_SUCCESS, 'success');
+        showToast('Berhasil masuk ke akun Anda.', 'success');
         return true;
       } catch (err) {
         const message = err instanceof Error ? err.message : UI_MESSAGES.AUTH.AUTH_FAILED;
@@ -97,7 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const createdUser = await authService.register(credentials);
         setUser(createdUser);
-        showToast(UI_MESSAGES.AUTH.REGISTER_SUCCESS, 'success');
+        showToast('Akun berhasil dibuat. Global Routines siap digunakan.', 'success');
         return true;
       } catch (err) {
         const message = err instanceof Error ? err.message : UI_MESSAGES.AUTH.AUTH_FAILED;
@@ -114,7 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     await authService.logout();
     setUser(null);
-    showToast(UI_MESSAGES.AUTH.LOGOUT_SUCCESS, 'success');
+    showToast('Anda telah keluar dari akun.', 'success');
   }, [showToast]);
 
   return (

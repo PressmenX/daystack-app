@@ -1,7 +1,6 @@
 import { LogOut } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { APP_VERSION } from '../../constants/appConstants';
-import { UI_MESSAGES } from '../../constants/messages';
 import type { AuthUser } from '../common.types';
 
 interface AppHeaderAccountMenuProps {
@@ -31,7 +30,7 @@ export function AppHeaderAccountMenu({
       <button
         type="button"
         onClick={() => setMenuOpen((previous) => !previous)}
-        aria-label={UI_MESSAGES.HEADER.ACCOUNT}
+        aria-label="Akun"
         aria-expanded={menuOpen}
         className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-brand text-brand-content shadow-sm transition-all hover:brightness-70"
       >
@@ -58,7 +57,7 @@ export function AppHeaderAccountMenu({
             className="mt-2 flex min-h-11 w-full items-center gap-2.5 rounded-xl px-2.5 text-sm font-medium text-danger transition-colors hover:bg-danger-soft"
           >
             <LogOut className="h-4 w-4" />
-            <span>{UI_MESSAGES.HEADER.LOGOUT}</span>
+            <span>Keluar</span>
           </button>
         </div>
       ) : null}

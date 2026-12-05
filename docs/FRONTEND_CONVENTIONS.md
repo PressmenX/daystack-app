@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Versi | 1.1 |
-| Diperbarui | 21 November 2026 |
+| Versi | 1.2 |
+| Diperbarui | 5 Desember 2026 |
 | Cakupan | Seluruh kode frontend berbasis ekosistem React |
 
 ## 1. Tujuan
@@ -100,12 +100,14 @@ features/profile/
 ## 5. Komponen
 
 1. Setiap komponen WAJIB memiliki satu tanggung jawab.
-2. Ukuran komponen DISARANKAN tidak melebihi sekitar 150 baris. Komponen yang melampaui batas ini WAJIB dipecah menjadi komponen atau hook yang lebih kecil.
+2. Komponen dipecah berdasarkan tanggung jawab. Ukuran sekitar 150 baris menjadi tanda untuk meninjau kemungkinan pemecahan, bukan batas wajib.
 3. Apabila logika dalam komponen menjadi kompleks (banyak `useState` atau `useEffect`, percabangan berlapis), logika tersebut WAJIB diekstrak ke custom hook.
    - Hook yang dipakai satu fitur ditempatkan di `features/<nama-fitur>/hooks/`.
    - Hook yang dipakai lintas fitur ditempatkan di `common/hooks/`.
-4. Pemisahan komponen container (logika) dan komponen presentasional (tampilan) DISARANKAN bila ukuran atau kompleksitas komponen menuntutnya.
-5. Seluruh props WAJIB memiliki tipe. Komponen WAJIB berupa function component.
+4. Pemecahan menjadi komponen yang hanya meneruskan props DILARANG.
+5. Pemisahan komponen container (logika) dan komponen presentasional (tampilan) DISARANKAN bila tanggung jawab atau kompleksitas komponen menuntutnya.
+6. Logika duplikat serta berkas, fungsi, konstanta, dan tipe yang tidak terpakai DILARANG.
+7. Seluruh props WAJIB memiliki tipe. Komponen WAJIB berupa function component.
 
 ## 6. Tipe dan Interface
 
@@ -129,10 +131,11 @@ features/profile/
 
 Nama berkas WAJIB mencerminkan isinya, dengan satu komponen utama per berkas.
 
-## 8. Konstanta
+## 8. Teks UI dan Konstanta
 
-1. Nilai literal (angka, string, rute) DILARANG ditulis langsung di dalam logika.
-2. Konstanta dan teks tetap WAJIB ditempatkan di `constants/`, atau di direktori fitur apabila hanya dipakai oleh fitur tersebut.
+1. Teks UI yang hanya digunakan di satu tempat WAJIB ditulis langsung pada komponen yang menggunakannya.
+2. Teks UI yang digunakan di dua berkas atau lebih WAJIB ditempatkan di `constants/` atau di direktori fitur apabila hanya dipakai oleh fitur tersebut.
+3. Angka batas, rute, nama tabel, dan nilai konfigurasi WAJIB berupa konstanta. Konstanta WAJIB ditempatkan di `constants/`, atau di direktori fitur apabila hanya dipakai oleh fitur tersebut.
 
 ## 9. Data dan State
 
@@ -212,9 +215,12 @@ Sebuah fitur dinyatakan selesai apabila memenuhi seluruh butir berikut:
 - Aturan dependensi antar modul terpenuhi.
 - Tidak ada komponen yang memanggil backend atau layanan eksternal secara langsung.
 - Tidak ada tipe longgar, dan seluruh props bertipe.
+- Komponen memiliki tanggung jawab yang jelas; ukuran sekitar 150 baris telah ditinjau sebagai petunjuk pemecahan, dan tidak ada komponen yang hanya meneruskan props.
+- Tidak ada logika duplikat atau berkas, fungsi, konstanta, maupun tipe yang tidak terpakai.
 - Kondisi loading, error, dan data kosong telah ditangani.
-- Tidak ada kredensial atau nilai literal yang tertanam di kode.
+- Teks UI yang hanya digunakan di satu tempat berada di komponennya; teks yang digunakan di banyak tempat berada di constants.
+- Angka batas, rute, nama tabel, dan nilai konfigurasi didefinisikan sebagai konstanta.
+- Tidak ada kredensial yang tertanam di kode.
 - Tidak ada dependensi baru yang belum disetujui.
 - Tidak ada perubahan pada berkas di luar cakupan fitur.
-- Tidak ada komponen yang melampaui batas ukuran pada Bagian 5.
 - Seluruh komentar memenuhi Bagian 12, dan setiap tindakan developer ditandai `TODO(developer):`.

@@ -48,7 +48,11 @@ export function RegisterPasswordField({
         <button
           type="button"
           onClick={onToggle}
-          aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+          aria-label={
+            showPassword
+              ? UI_MESSAGES.AUTH.HIDE_PASSWORD
+              : UI_MESSAGES.AUTH.SHOW_PASSWORD
+          }
           className="absolute right-1 top-1/2 flex min-h-10 min-w-10 -translate-y-1/2 items-center justify-center rounded-lg text-content-disabled hover:text-content-secondary"
         >
           {showPassword ? (

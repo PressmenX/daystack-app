@@ -36,8 +36,8 @@ export function RegisterForm() {
 
   return (
     <AuthShell
-      title={UI_MESSAGES.AUTH.REGISTER_TITLE}
-      subtitle={UI_MESSAGES.AUTH.REGISTER_SUBTITLE}
+      title="Buat Akun Baru"
+      subtitle="Mulai susun rutinitas harian Anda dengan lebih terarah."
     >
       {authError ? (
         <div
@@ -55,14 +55,14 @@ export function RegisterForm() {
             htmlFor="register-name"
             className="mb-1.5 block text-sm font-semibold text-content-secondary"
           >
-            {UI_MESSAGES.AUTH.NAME_LABEL}
+            Nama Panggilan (Opsional)
           </label>
           <input
             id="register-name"
             type="text"
             autoComplete="name"
             maxLength={MAX_USER_NAME_LENGTH}
-            placeholder={UI_MESSAGES.AUTH.NAME_PLACEHOLDER}
+            placeholder="Contoh: Budi"
             className="input input-bordered min-h-11.5 w-full rounded-xl border-border bg-surface-subtle/70 text-sm text-content focus:border-brand focus:bg-surface focus:outline-none"
             {...register("name", { onChange: clearAuthError })}
           />
@@ -115,18 +115,18 @@ export function RegisterForm() {
           {isSubmitting ? (
             <span className="loading loading-spinner loading-sm" />
           ) : null}
-          <span>{isSubmitting ? "Mendaftar..." : UI_MESSAGES.AUTH.REGISTER_SUBMIT}</span>
+          <span>{isSubmitting ? "Mendaftar..." : "Daftar Sekarang"}</span>
         </button>
       </form>
 
       <p className="mt-6 text-center text-sm text-content-muted">
-        {UI_MESSAGES.AUTH.HAVE_ACCOUNT}{" "}
+        Sudah punya akun?{" "}
         <Link
           to={ROUTES.LOGIN}
           onClick={clearAuthError}
           className="font-semibold text-brand hover:text-brand hover:underline"
         >
-          {UI_MESSAGES.AUTH.GO_LOGIN}
+          Masuk di sini
         </Link>
       </p>
     </AuthShell>

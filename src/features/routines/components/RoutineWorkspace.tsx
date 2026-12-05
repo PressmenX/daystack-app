@@ -2,7 +2,6 @@ import type { AuthUser } from '../../../common/common.types';
 import { AppHeader } from '../../../common/components/AppHeader';
 import { ConfirmModal } from '../../../common/components/ConfirmModal';
 import { formatIndonesianDate } from '../../../common/dateUtils';
-import { UI_MESSAGES } from '../../../constants/messages';
 import { useRoutineWorkspaceController } from '../hooks/useRoutineWorkspaceController';
 import { ActivityFormModal } from './ActivityFormModal';
 import { ActivityTimeline } from './ActivityTimeline';
@@ -57,7 +56,7 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
       />
 
       {mode === 'edit' ? (
-        <ModeInfoPopup message={UI_MESSAGES.DASHBOARD.EDIT_MODE_INFO} />
+        <ModeInfoPopup message="Mode edit aktif. Pilih aktivitas melalui titik timeline, lalu tahan dan geser pegangan titik enam untuk mengatur urutan." />
       ) : null}
 
       <main
@@ -121,9 +120,9 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
 
       <ConfirmModal
         open={Boolean(controller.deletingActivity)}
-        title={UI_MESSAGES.ACTIVITY.DELETE_CONFIRM_TITLE}
-        description={UI_MESSAGES.ACTIVITY.DELETE_CONFIRM_BODY}
-        confirmLabel={UI_MESSAGES.ACTIVITY.DELETE_CONFIRM_BUTTON}
+        title="Hapus Aktivitas?"
+        description="Aktivitas yang dihapus tidak dapat dikembalikan dari Global Routines Anda."
+        confirmLabel="Hapus"
         isLoading={routine.isMutating}
         onConfirm={controller.handleConfirmDelete}
         onCancel={() => controller.setDeletingActivity(null)}
@@ -131,9 +130,9 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
 
       <ConfirmModal
         open={controller.bulkDeleteConfirmOpen}
-        title={UI_MESSAGES.ACTIVITY.BULK_DELETE_CONFIRM_TITLE}
-        description={UI_MESSAGES.ACTIVITY.BULK_DELETE_CONFIRM_BODY}
-        confirmLabel={UI_MESSAGES.ACTIVITY.DELETE_CONFIRM_BUTTON}
+        title="Hapus aktivitas terpilih?"
+        description="Aktivitas terpilih yang dihapus tidak dapat dikembalikan."
+        confirmLabel="Hapus"
         isLoading={routine.isMutating}
         onConfirm={controller.handleDeleteSelected}
         onCancel={() => controller.setBulkDeleteConfirmOpen(false)}
@@ -141,9 +140,9 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
 
       <ConfirmModal
         open={controller.clearAllConfirmOpen}
-        title={UI_MESSAGES.ACTIVITY.CLEAR_ALL_CONFIRM_TITLE}
-        description={UI_MESSAGES.ACTIVITY.CLEAR_ALL_CONFIRM_BODY}
-        confirmLabel={UI_MESSAGES.ACTIVITY.DELETE_CONFIRM_BUTTON}
+        title="Hapus semua aktivitas?"
+        description="Semua aktivitas akan dihapus permanen dan tidak dapat dikembalikan."
+        confirmLabel="Hapus"
         isLoading={routine.isMutating}
         onConfirm={controller.handleClearAll}
         onCancel={() => controller.setClearAllConfirmOpen(false)}

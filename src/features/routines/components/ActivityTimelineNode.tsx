@@ -1,5 +1,4 @@
 import { Check } from 'lucide-react';
-import { UI_MESSAGES } from '../../../constants/messages';
 
 interface ActivityTimelineNodeProps {
   isEditMode: boolean;
@@ -38,7 +37,7 @@ export function ActivityTimelineNode({
           data-mode-control
           role="checkbox"
           aria-checked={isSelected}
-          aria-label={`${UI_MESSAGES.DASHBOARD.SELECT_ACTIVITY_LABEL} ${activityName}`}
+          aria-label={`Pilih aktivitas ${activityName}`}
           onClick={onSelect}
           className="absolute left-1/2 top-1/2 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-info"
         >

@@ -36,7 +36,7 @@ export function ActivityTimelineCard({
       <button
         type="button"
         onClick={() => onOpenDetails(activity)}
-        aria-label={`${UI_MESSAGES.DASHBOARD.ACTIVITY_DETAILS_LABEL} ${activity.name}`}
+        aria-label={`Lihat detail aktivitas ${activity.name}`}
         className="flex min-w-0 flex-1 items-center px-2 py-1 text-left focus-visible:outline-2 focus-visible:outline-brand"
       >
         <div className="min-w-0 flex-1">
@@ -44,7 +44,7 @@ export function ActivityTimelineCard({
             <div className="mb-1 flex flex-wrap items-center gap-2">
               {isNext ? (
                 <span className="rounded-md bg-warning px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-warning-content">
-                  {UI_MESSAGES.DASHBOARD.NEXT_BADGE}
+                  BERIKUTNYA
                 </span>
               ) : null}
               {formattedTime && !isEditMode ? (
@@ -76,7 +76,7 @@ export function ActivityTimelineCard({
             </p>
             {isDragging ? (
               <span className="rounded-md bg-warning-soft px-2 py-0.5 text-[10px] font-bold tracking-wide text-warning">
-                {UI_MESSAGES.DASHBOARD.DRAGGING_BADGE}
+                DIGESER
               </span>
             ) : null}
           </div>

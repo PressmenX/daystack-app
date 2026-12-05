@@ -1,5 +1,4 @@
 import { AlertCircle, ListPlus, RefreshCw } from "lucide-react";
-import { UI_MESSAGES } from "../../constants/messages";
 
 interface LoadingStateProps {
   message?: string;
@@ -7,7 +6,7 @@ interface LoadingStateProps {
 }
 
 export function TimelineLoadingState({
-  message = UI_MESSAGES.STATES.LOADING,
+  message = "Memuat rutinitas harian...",
   isEditMode = false,
 }: LoadingStateProps) {
   return (
@@ -87,7 +86,7 @@ export function TimelineErrorState({ message, onRetry }: ErrorStateProps) {
         className="btn btn-sm  min-h-10 rounded-xl border-danger/20 bg-surface px-4 text-danger hover:bg-danger/15"
       >
         <RefreshCw className="h-4 w-4" />
-        <span>{UI_MESSAGES.STATES.RETRY}</span>
+        <span>Coba Lagi</span>
       </button>
     </div>
   );
@@ -104,17 +103,18 @@ export function TimelineEmptyState({ onAddFirst }: EmptyStateProps) {
         <ListPlus className="h-7 w-7" />
       </div>
       <h3 className="mt-4 font-display text-lg font-bold text-content">
-        {UI_MESSAGES.STATES.EMPTY_TITLE}
+        Belum ada aktivitas
       </h3>
       <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-content-muted">
-        {UI_MESSAGES.STATES.EMPTY_DESCRIPTION}
+        Global Routines Anda masih kosong. Tambahkan aktivitas pertama untuk
+        menyusun timeline harian.
       </p>
       <button
         type="button"
         onClick={onAddFirst}
         className="btn mt-5 min-h-11 rounded-xl border-none bg-brand px-5 text-sm font-semibold text-brand-content hover:bg-brand"
       >
-        {UI_MESSAGES.STATES.EMPTY_CTA}
+        Tambah Aktivitas Pertama
       </button>
     </div>
   );

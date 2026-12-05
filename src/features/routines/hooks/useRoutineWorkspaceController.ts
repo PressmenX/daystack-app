@@ -29,10 +29,10 @@ export function useRoutineWorkspaceController(userId: string) {
   }
 
   async function handleFormSubmit(values: ActivityFormValues): Promise<boolean> {
-    if (editingActivity) {
-      return routine.updateActivity(editingActivity.id, values);
+    if (!editingActivity) {
+      return false;
     }
-    return routine.addActivity(values);
+    return routine.updateActivity(editingActivity.id, values);
   }
 
   async function handleBulkFormSubmit(values: ActivityFormValues[]): Promise<boolean> {

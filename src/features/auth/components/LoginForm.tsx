@@ -30,8 +30,8 @@ export function LoginForm() {
 
   return (
     <AuthShell
-      title={UI_MESSAGES.AUTH.LOGIN_TITLE}
-      subtitle={UI_MESSAGES.AUTH.LOGIN_SUBTITLE}
+      title="Masuk ke Daystack"
+      subtitle="Lanjutkan rangkaian rutinitas harian Anda hari ini."
     >
       {authError ? (
         <div
@@ -104,7 +104,9 @@ export function LoginForm() {
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={
-                showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"
+                showPassword
+                  ? UI_MESSAGES.AUTH.HIDE_PASSWORD
+                  : UI_MESSAGES.AUTH.SHOW_PASSWORD
               }
               className="absolute right-1 top-1/2 flex  min-h-10  min-w-10 -translate-y-1/2 items-center justify-center rounded-lg text-content-disabled hover:text-content-secondary"
             >
@@ -130,18 +132,18 @@ export function LoginForm() {
           {isSubmitting ? (
             <span className="loading loading-spinner loading-sm" />
           ) : null}
-          <span>{isSubmitting ? "Masuk..." : UI_MESSAGES.AUTH.LOGIN_SUBMIT}</span>
+          <span>{isSubmitting ? "Masuk..." : "Masuk"}</span>
         </button>
       </form>
 
       <p className="mt-6 text-center text-sm text-content-muted">
-        {UI_MESSAGES.AUTH.NO_ACCOUNT}{" "}
+        Belum punya akun?{" "}
         <Link
           to={ROUTES.REGISTER}
           onClick={clearAuthError}
           className="font-semibold text-brand hover:text-brand hover:underline"
         >
-          {UI_MESSAGES.AUTH.GO_REGISTER}
+          Daftar di sini
         </Link>
       </p>
     </AuthShell>

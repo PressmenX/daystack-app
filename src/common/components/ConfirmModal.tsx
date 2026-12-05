@@ -68,7 +68,9 @@ export function ConfirmModal({
             {isLoading ? (
               <span className="loading loading-spinner loading-sm" />
             ) : null}
-            <span>{isLoading ? "Menghapus..." : confirmLabel}</span>
+            <span>
+              {isLoading ? UI_MESSAGES.ACTIVITY.DELETING : confirmLabel}
+            </span>
           </button>
         </div>
       </div>

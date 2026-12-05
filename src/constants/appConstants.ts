@@ -25,16 +25,6 @@ export const SUPABASE_TABLES = {
   ACTIVITIES: 'activities',
 } as const;
 
-export const API_ENDPOINTS = {
-  REGISTER: '/api/auth/register',
-  LOGIN: '/api/auth/login',
-  ME: '/api/auth/me',
-  LOGOUT: '/api/auth/logout',
-  GLOBAL_ROUTINE: '/api/routines/global',
-  ACTIVITIES: '/api/activities',
-  REORDER_ACTIVITIES: '/api/activities/reorder',
-} as const;
-
 export const DAYS_ID = [
   'Minggu',
   'Senin',

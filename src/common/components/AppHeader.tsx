@@ -1,7 +1,6 @@
 import { ArrowLeft, Check, Trash2 } from "lucide-react";
 import { Calendar } from "lucide-react";
 import { APP_BRAND_UPPER, APP_VERSION } from "../../constants/appConstants";
-import { UI_MESSAGES } from "../../constants/messages";
 import type { AuthUser } from "../common.types";
 import { AppHeaderAccountMenu } from "./AppHeaderAccountMenu";
 
@@ -38,8 +37,8 @@ export function AppHeader({
               data-mode-control
               onClick={onExitEditMode}
               disabled={isMutating}
-              aria-label={UI_MESSAGES.HEADER.EXIT_EDIT_MODE}
-              title={UI_MESSAGES.HEADER.EXIT_EDIT_MODE}
+              aria-label="Keluar dari mode edit"
+              title="Keluar dari mode edit"
               className="flex h-11 w-11 items-center justify-center rounded-full text-content-muted transition-colors hover:text-content focus-visible:outline-2 focus-visible:outline-content-muted disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ArrowLeft className="h-5 w-5" />
@@ -50,8 +49,8 @@ export function AppHeader({
                 data-mode-control
                 onClick={onCompleteSelected}
                 disabled={selectedCount === 0 || isMutating}
-                aria-label={UI_MESSAGES.HEADER.BULK_COMPLETE}
-                title={UI_MESSAGES.HEADER.BULK_COMPLETE}
+                aria-label="Tandai tugas terpilih selesai"
+                title="Tandai tugas terpilih selesai"
                 className="flex h-11 w-11 items-center justify-center rounded-full text-content-muted transition-colors hover:text-content focus-visible:outline-2 focus-visible:outline-content-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Check className="h-5 w-5" />
@@ -61,8 +60,8 @@ export function AppHeader({
                 data-mode-control
                 onClick={onDeleteSelected}
                 disabled={selectedCount === 0 || isMutating}
-                aria-label={UI_MESSAGES.HEADER.BULK_DELETE}
-                title={UI_MESSAGES.HEADER.BULK_DELETE}
+                aria-label="Hapus tugas terpilih"
+                title="Hapus tugas terpilih"
                 className="flex h-11 w-11 items-center justify-center rounded-full text-content-muted transition-colors hover:text-content focus-visible:outline-2 focus-visible:outline-content-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Trash2 className="h-5 w-5" />
