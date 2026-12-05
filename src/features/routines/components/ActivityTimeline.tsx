@@ -2,24 +2,19 @@ import type { DragEndEvent } from '@dnd-kit/core';
 import {
   closestCenter,
   DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  TouchSensor,
-  useSensor,
-  useSensors,
 } from '@dnd-kit/core';
 import {
   SortableContext,
-  sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import {
   TimelineEmptyState,
   TimelineErrorState,
   TimelineLoadingState,
-} from '../../../common/components/StateView';
+} from './StateView';
 import { UI_MESSAGES } from '../../../constants/messages';
 import type { Activity, RoutineWorkspaceMode } from '../routine.types';
+import { useActivityDragSensors } from '../hooks/useActivityDragSensors';
 import { ActivityTimelineItem } from './ActivityTimelineItem';
 import { TimelineActions } from './TimelineActions';
 
@@ -54,20 +49,11 @@ export function ActivityTimeline({
   onSelect,
   onDragEnd,
 }: ActivityTimelineProps) {
+  const sensors = useActivityDragSensors();
   const isEditMode = mode === 'edit';
   const timelineActivities = isEditMode ? draftActivities : activities;
   const firstPendingId =
     timelineActivities.find((item) => !item.is_completed)?.id ?? null;
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(TouchSensor, {
-      activationConstraint: { delay: 140, tolerance: 5 },
-    }),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    }),
-  );
 
   return (
     <section

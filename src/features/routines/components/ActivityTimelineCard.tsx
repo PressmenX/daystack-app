@@ -1,7 +1,7 @@
 import { Check, GripVertical } from 'lucide-react';
-import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities';
 import type { DraggableAttributes } from '@dnd-kit/core';
-import { formatDisplayTime } from '../../../common/dateUtils';
+import { useSortable } from '@dnd-kit/sortable';
+import { formatDisplayTime } from '../routineUtils';
 import { UI_MESSAGES } from '../../../constants/messages';
 import type { Activity } from '../routine.types';
 
@@ -11,7 +11,7 @@ interface ActivityTimelineCardProps {
   isNext: boolean;
   isDragging: boolean;
   dragAttributes: DraggableAttributes;
-  dragListeners: SyntheticListenerMap | undefined;
+  dragListeners: ReturnType<typeof useSortable>['listeners'];
   onOpenDetails: (activity: Activity) => void;
   onToggleCompletion: (activity: Activity) => Promise<boolean>;
 }

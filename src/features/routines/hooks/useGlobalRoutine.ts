@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { getErrorMessage } from '../../../common/errorUtils';
 import type { Activity, Routine, RoutineProgress } from '../routine.types';
 import { routineService } from '../routineService';
 import { useBulkActivityActions } from './useBulkActivityActions';
@@ -19,8 +20,7 @@ export function useGlobalRoutine(userId: string) {
       setRoutine(payload.routine);
       setActivities(payload.activities);
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Gagal memuat data rutinitas.';
+      const message = getErrorMessage(err, 'Gagal memuat data rutinitas.');
       setError(message);
     } finally {
       setIsLoading(false);

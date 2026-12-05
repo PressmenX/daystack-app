@@ -2,6 +2,33 @@ import { useEffect, useRef, useState } from 'react';
 
 let modalBackNavigation = false;
 let nextModalId = 0;
+let pendingProgrammaticBacks = 0;
+
+function markModalBackNavigation(): void {
+  modalBackNavigation = true;
+  window.setTimeout(() => {
+    modalBackNavigation = false;
+  }, 0);
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener(
+    'popstate',
+    () => {
+      if (pendingProgrammaticBacks === 0) {
+        return;
+      }
+      pendingProgrammaticBacks -= 1;
+      markModalBackNavigation();
+    },
+    true,
+  );
+}
+
+function goBackForModal(): void {
+  pendingProgrammaticBacks += 1;
+  window.history.back();
+}
 
 export function isModalBackNavigation(): boolean {
   return modalBackNavigation;
@@ -30,7 +57,7 @@ export function useModalHistory(open: boolean, onClose: () => void): void {
 
     if (!open && historyEntryActive.current) {
       historyEntryActive.current = false;
-      window.history.back();
+      goBackForModal();
     }
   }, [modalId, open]);
 
@@ -41,11 +68,8 @@ export function useModalHistory(open: boolean, onClose: () => void): void {
       }
 
       historyEntryActive.current = false;
-      modalBackNavigation = true;
+      markModalBackNavigation();
       onCloseRef.current();
-      window.setTimeout(() => {
-        modalBackNavigation = false;
-      }, 0);
     }
 
     window.addEventListener('popstate', handlePopState, true);
@@ -56,7 +80,7 @@ export function useModalHistory(open: boolean, onClose: () => void): void {
     () => () => {
       if (historyEntryActive.current) {
         historyEntryActive.current = false;
-        window.history.back();
+        goBackForModal();
       }
     },
     [],

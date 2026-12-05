@@ -5,9 +5,7 @@ import {
   SUPABASE_TABLES,
 } from '../../constants/appConstants';
 import {
-  isSupabaseConfigured,
-  supabase,
-  SUPABASE_CONFIG_ERROR,
+  getSupabaseClient,
 } from '../../lib/supabase';
 import type { Activity, Routine } from './routine.types';
 
@@ -18,11 +16,9 @@ interface GlobalRoutinePayload {
 
 export const routineService = {
   async fetchGlobalRoutine(userId: string): Promise<GlobalRoutinePayload> {
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
+    const client = getSupabaseClient();
 
-    let { data: routine, error: routineError } = await supabase
+    let { data: routine, error: routineError } = await client
         .from(SUPABASE_TABLES.ROUTINES)
         .select('*')
         .eq('user_id', userId)
@@ -34,7 +30,7 @@ export const routineService = {
     }
 
     if (!routine) {
-      const { data: created, error: createError } = await supabase
+      const { data: created, error: createError } = await client
           .from(SUPABASE_TABLES.ROUTINES)
           .insert({
             user_id: userId,
@@ -45,13 +41,29 @@ export const routineService = {
           .select('*')
           .single();
 
-      if (createError || !created) {
+      if (createError?.code === '23505') {
+        const { data: existing, error: retryError } = await client
+          .from(SUPABASE_TABLES.ROUTINES)
+          .select('*')
+          .eq('user_id', userId)
+          .eq('kind', ROUTINE_KIND.GLOBAL)
+          .maybeSingle();
+
+        if (retryError) {
+          throw new Error(retryError.message);
+        }
+        if (!existing) {
+          throw new Error(createError.message);
+        }
+        routine = existing;
+      } else if (createError || !created) {
         throw new Error(createError?.message || 'Gagal membuat Global Routines.');
+      } else {
+        routine = created;
       }
-      routine = created;
     }
 
-    const { data: activities, error: activitiesError } = await supabase
+    const { data: activities, error: activitiesError } = await client
       .from(SUPABASE_TABLES.ACTIVITIES)
       .select('*')
       .eq('routine_id', routine.id)

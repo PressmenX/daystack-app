@@ -1,10 +1,14 @@
 import type { User } from '@supabase/supabase-js';
 import type { AuthUser } from '../../common/common.types';
 import { UI_MESSAGES } from '../../constants/messages';
-import { isSupabaseConfigured, supabase, SUPABASE_CONFIG_ERROR } from '../../lib/supabase';
+import {
+  getSupabaseClient,
+  supabase,
+} from '../../lib/supabase';
 import type {
   LoginCredentials,
   RegisterCredentials,
+  RegisterResult,
 } from './auth.types';
 
 function mapSupabaseUser(user: User): AuthUser {
@@ -22,7 +26,7 @@ function mapSupabaseUser(user: User): AuthUser {
 
 export const authService = {
   async getSessionUser(): Promise<AuthUser | null> {
-    if (!isSupabaseConfigured || !supabase) {
+    if (!supabase) {
       return null;
     }
     const { data, error } = await supabase.auth.getSession();
@@ -33,10 +37,8 @@ export const authService = {
   },
 
   async login(credentials: LoginCredentials): Promise<AuthUser> {
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const client = getSupabaseClient();
+    const { data, error } = await client.auth.signInWithPassword({
       email: credentials.email.trim(),
       password: credentials.password,
     });
@@ -44,7 +46,7 @@ export const authService = {
       throw new Error(error?.message || UI_MESSAGES.AUTH.AUTH_FAILED);
     }
     if (data.session) {
-      const { error: sessionError } = await supabase.auth.setSession({
+      const { error: sessionError } = await client.auth.setSession({
         access_token: data.session.access_token,
         refresh_token: data.session.refresh_token,
       });
@@ -55,11 +57,9 @@ export const authService = {
     return mapSupabaseUser(data.user);
   },
 
-  async register(credentials: RegisterCredentials): Promise<AuthUser> {
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
-    const { data, error } = await supabase.auth.signUp({
+  async register(credentials: RegisterCredentials): Promise<RegisterResult> {
+    const client = getSupabaseClient();
+    const { data, error } = await client.auth.signUp({
       email: credentials.email.trim(),
       password: credentials.password,
       options: {
@@ -71,23 +71,23 @@ export const authService = {
     if (error || !data.user) {
       throw new Error(error?.message || UI_MESSAGES.AUTH.AUTH_FAILED);
     }
-    if (data.session) {
-      const { error: sessionError } = await supabase.auth.setSession({
-        access_token: data.session.access_token,
-        refresh_token: data.session.refresh_token,
-      });
-      if (sessionError) {
-        throw new Error(sessionError.message);
-      }
+    if (!data.session) {
+      return { status: 'confirmation-required' };
     }
-    return mapSupabaseUser(data.user);
+
+    const { error: sessionError } = await client.auth.setSession({
+      access_token: data.session.access_token,
+      refresh_token: data.session.refresh_token,
+    });
+    if (sessionError) {
+      throw new Error(sessionError.message);
+    }
+    return { status: 'authenticated', user: mapSupabaseUser(data.user) };
   },
 
   async logout(): Promise<void> {
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
-    const { error } = await supabase.auth.signOut();
+    const client = getSupabaseClient();
+    const { error } = await client.auth.signOut();
     if (error) {
       throw new Error(error.message);
     }

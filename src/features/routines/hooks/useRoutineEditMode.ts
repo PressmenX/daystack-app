@@ -104,16 +104,11 @@ export function useRoutineEditMode({
     setMode('edit');
   }
 
-  function clearEditUi(): void {
-    setMode('view');
-  }
-
   return {
     mode,
     draftActivities,
     handleDragEnd,
     enterEditMode,
     handleExitEditMode,
-    clearEditUi,
   };
 }

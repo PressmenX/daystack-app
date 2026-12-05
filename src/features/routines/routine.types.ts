@@ -27,8 +27,6 @@ export interface ActivityFormValues {
 }
 
 export interface BulkActivityFormValues {
-  name: string;
-  start_time: string;
   activities: ActivityFormValues[];
 }
 

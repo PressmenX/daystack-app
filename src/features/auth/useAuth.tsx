@@ -7,10 +7,15 @@ import {
   type ReactNode,
 } from 'react';
 import type { AuthUser } from '../../common/common.types';
+import { getErrorMessage } from '../../common/errorUtils';
 import { useToast } from '../../common/useToast';
 import { UI_MESSAGES } from '../../constants/messages';
-import { isSupabaseConfigured, supabase } from '../../lib/supabase';
-import type { LoginCredentials, RegisterCredentials } from './auth.types';
+import { supabase } from '../../lib/supabase';
+import type {
+  LoginCredentials,
+  RegisterCredentials,
+  RegisterResult,
+} from './auth.types';
 import { authService } from './authService';
 
 interface AuthContextValue {
@@ -20,7 +25,7 @@ interface AuthContextValue {
   authError: string | null;
   clearAuthError: () => void;
   login: (credentials: LoginCredentials) => Promise<boolean>;
-  register: (credentials: RegisterCredentials) => Promise<boolean>;
+  register: (credentials: RegisterCredentials) => Promise<RegisterResult>;
   logout: () => Promise<void>;
 }
 
@@ -48,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       });
 
-    if (isSupabaseConfigured && supabase) {
+    if (supabase) {
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
         if (!session?.user) {
           setUser(null);
@@ -79,7 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         showToast('Berhasil masuk ke akun Anda.', 'success');
         return true;
       } catch (err) {
-        const message = err instanceof Error ? err.message : UI_MESSAGES.AUTH.AUTH_FAILED;
+        const message = getErrorMessage(err, UI_MESSAGES.AUTH.AUTH_FAILED);
         setAuthError(message);
         showToast(message, 'error');
         return false;
@@ -91,19 +96,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const register = useCallback(
-    async (credentials: RegisterCredentials): Promise<boolean> => {
+    async (credentials: RegisterCredentials): Promise<RegisterResult> => {
       setIsSubmitting(true);
       setAuthError(null);
       try {
-        const createdUser = await authService.register(credentials);
-        setUser(createdUser);
-        showToast('Akun berhasil dibuat. Global Routines siap digunakan.', 'success');
-        return true;
+        const result = await authService.register(credentials);
+        if (result.status === 'authenticated') {
+          setUser(result.user);
+          showToast('Akun berhasil dibuat. Global Routines siap digunakan.', 'success');
+          return result;
+        }
+
+        setUser(null);
+        showToast(
+          'Akun berhasil dibuat. Periksa email Anda untuk konfirmasi, lalu masuk.',
+          'success',
+        );
+        return result;
       } catch (err) {
-        const message = err instanceof Error ? err.message : UI_MESSAGES.AUTH.AUTH_FAILED;
+        const message = getErrorMessage(err, UI_MESSAGES.AUTH.AUTH_FAILED);
         setAuthError(message);
         showToast(message, 'error');
-        return false;
+        return { status: 'failed' };
       } finally {
         setIsSubmitting(false);
       }

@@ -1,23 +1,18 @@
 import { Plus } from 'lucide-react';
 import {
   DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  TouchSensor,
   closestCenter,
-  useSensor,
-  useSensors,
 } from '@dnd-kit/core';
 import type { DragEndEvent } from '@dnd-kit/core';
 import {
   SortableContext,
-  sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { UI_MESSAGES } from '../../../constants/messages';
 import type { ActivityFormValues, BulkActivityFormValues } from '../routine.types';
 import { MAX_ACTIVITIES_PER_FORM } from '../activityFormValidation';
+import { useActivityDragSensors } from '../hooks/useActivityDragSensors';
 import { SortableActivityRow } from './SortableActivityRow';
 
 interface ActivityCreateFormProps {
@@ -31,10 +26,13 @@ export function ActivityCreateForm({
   onSubmit,
   onClose,
 }: ActivityCreateFormProps) {
-  const { handleSubmit, control, register } = useForm<BulkActivityFormValues>({
+  const {
+    handleSubmit,
+    control,
+    register,
+    formState: { errors },
+  } = useForm<BulkActivityFormValues>({
     defaultValues: {
-      name: '',
-      start_time: '',
       activities: [{ name: '', start_time: '' }],
     },
   });
@@ -42,15 +40,7 @@ export function ActivityCreateForm({
     control,
     name: 'activities',
   });
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(TouchSensor, {
-      activationConstraint: { delay: 140, tolerance: 5 },
-    }),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    }),
-  );
+  const sensors = useActivityDragSensors();
 
   async function handleFormSubmit(values: BulkActivityFormValues): Promise<void> {
     const saved = await onSubmit(values.activities);
@@ -107,6 +97,7 @@ export function ActivityCreateForm({
                 index={index}
                 itemCount={fields.length}
                 register={register}
+                errors={errors}
                 onRemove={remove}
               />
             ))}

@@ -8,3 +8,8 @@ export interface RegisterCredentials {
   email: string;
   password: string;
 }
+
+export type RegisterResult =
+  | { status: 'authenticated'; user: import('../../common/common.types').AuthUser }
+  | { status: 'confirmation-required' }
+  | { status: 'failed' };

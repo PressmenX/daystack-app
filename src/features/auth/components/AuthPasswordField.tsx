@@ -1,49 +1,42 @@
 import { Eye, EyeOff } from 'lucide-react';
-import type { FieldError, UseFormRegister } from 'react-hook-form';
-import { MIN_PASSWORD_LENGTH } from '../../../constants/appConstants';
+import type { FieldError, UseFormRegisterReturn } from 'react-hook-form';
 import { UI_MESSAGES } from '../../../constants/messages';
-import type { RegisterCredentials } from '../auth.types';
 
-interface RegisterPasswordFieldProps {
-  register: UseFormRegister<RegisterCredentials>;
+interface AuthPasswordFieldProps {
+  id: string;
+  autoComplete: string;
+  registration: UseFormRegisterReturn;
   passwordError: FieldError | undefined;
   showPassword: boolean;
   onToggle: () => void;
-  onChange: () => void;
 }
 
-export function RegisterPasswordField({
-  register,
+export function AuthPasswordField({
+  id,
+  autoComplete,
+  registration,
   passwordError,
   showPassword,
   onToggle,
-  onChange,
-}: RegisterPasswordFieldProps) {
+}: AuthPasswordFieldProps) {
   return (
     <div>
       <label
-        htmlFor="register-password"
+        htmlFor={id}
         className="mb-1.5 block text-sm font-semibold text-content-secondary"
       >
         {UI_MESSAGES.AUTH.PASSWORD_LABEL}
       </label>
       <div className="relative">
         <input
-          id="register-password"
+          id={id}
           type={showPassword ? 'text' : 'password'}
-          autoComplete="new-password"
+          autoComplete={autoComplete}
           placeholder={UI_MESSAGES.AUTH.PASSWORD_PLACEHOLDER}
           className={`input input-bordered min-h-11.5 w-full rounded-xl bg-surface-subtle/70 pr-12 text-sm text-content focus:border-brand focus:bg-surface focus:outline-none ${
             passwordError ? 'border-danger' : 'border-border'
           }`}
-          {...register('password', {
-            required: UI_MESSAGES.AUTH.PASSWORD_REQUIRED,
-            minLength: {
-              value: MIN_PASSWORD_LENGTH,
-              message: UI_MESSAGES.AUTH.PASSWORD_MIN,
-            },
-            onChange,
-          })}
+          {...registration}
         />
         <button
           type="button"

@@ -1,8 +1,6 @@
 import { SUPABASE_TABLES } from '../../constants/appConstants';
 import {
-  isSupabaseConfigured,
-  supabase,
-  SUPABASE_CONFIG_ERROR,
+  getSupabaseClient,
 } from '../../lib/supabase';
 import type { Activity, ActivityFormValues } from './routine.types';
 
@@ -21,9 +19,7 @@ interface UpdateActivityInput {
 
 export const activityService = {
   async createActivities(input: CreateActivitiesInput): Promise<Activity[]> {
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
+    const client = getSupabaseClient();
     const rows = input.values.map((values, index) => ({
       routine_id: input.routineId,
       user_id: input.userId,
@@ -32,7 +28,7 @@ export const activityService = {
       is_completed: false,
       position: input.startPosition + index,
     }));
-    const { data, error } = await supabase
+    const { data, error } = await client
       .from(SUPABASE_TABLES.ACTIVITIES)
       .insert(rows)
       .select('*');
@@ -45,10 +41,8 @@ export const activityService = {
   async updateActivity(input: UpdateActivityInput): Promise<Activity> {
     const cleanName = input.values.name.trim();
     const cleanTime = input.values.start_time.trim() || null;
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
-    const { data, error } = await supabase
+    const client = getSupabaseClient();
+    const { data, error } = await client
       .from(SUPABASE_TABLES.ACTIVITIES)
       .update({ name: cleanName, start_time: cleanTime })
       .eq('id', input.activityId)
@@ -67,10 +61,8 @@ export const activityService = {
     userId: string,
     isCompleted: boolean
   ): Promise<Activity> {
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
-    const { data, error } = await supabase
+    const client = getSupabaseClient();
+    const { data, error } = await client
       .from(SUPABASE_TABLES.ACTIVITIES)
       .update({ is_completed: isCompleted })
       .eq('id', activityId)
@@ -85,10 +77,8 @@ export const activityService = {
   },
 
   async deleteActivity(activityId: string, userId: string): Promise<void> {
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
-    const { error } = await supabase
+    const client = getSupabaseClient();
+    const { error } = await client
       .from(SUPABASE_TABLES.ACTIVITIES)
       .delete()
       .eq('id', activityId)
@@ -99,22 +89,13 @@ export const activityService = {
     }
   },
 
-  async reorderActivities(orderedIds: string[], userId: string): Promise<void> {
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error(SUPABASE_CONFIG_ERROR);
-    }
-    const client = supabase;
-    const updates = orderedIds.map((id, index) =>
-      client
-        .from(SUPABASE_TABLES.ACTIVITIES)
-        .update({ position: index })
-        .eq('id', id)
-        .eq('user_id', userId)
-    );
-    const results = await Promise.all(updates);
-    const failed = results.find((res) => res.error);
-    if (failed?.error) {
-      throw new Error(failed.error.message);
+  async reorderActivities(orderedIds: string[]): Promise<void> {
+    const client = getSupabaseClient();
+    const { error } = await client.rpc('reorder_activities', {
+      p_activity_ids: orderedIds,
+    });
+    if (error) {
+      throw new Error(error.message);
     }
   },
 };

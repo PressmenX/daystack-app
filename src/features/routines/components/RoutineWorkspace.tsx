@@ -1,6 +1,6 @@
 import type { AuthUser } from '../../../common/common.types';
-import { AppHeader } from '../../../common/components/AppHeader';
-import { ConfirmModal } from '../../../common/components/ConfirmModal';
+import { AppHeader } from './AppHeader';
+import { ConfirmModal } from './ConfirmModal';
 import { formatIndonesianDate } from '../../../common/dateUtils';
 import { useRoutineWorkspaceController } from '../hooks/useRoutineWorkspaceController';
 import { ActivityFormModal } from './ActivityFormModal';

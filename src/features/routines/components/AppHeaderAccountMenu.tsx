@@ -1,7 +1,7 @@
 import { LogOut } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { APP_VERSION } from '../../constants/appConstants';
-import type { AuthUser } from '../common.types';
+import { APP_VERSION } from '../../../constants/appConstants';
+import type { AuthUser } from '../../../common/common.types';
 
 interface AppHeaderAccountMenuProps {
   user: AuthUser;

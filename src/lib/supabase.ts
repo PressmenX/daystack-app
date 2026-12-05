@@ -23,3 +23,10 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
       },
     })
   : null;
+
+export function getSupabaseClient(): SupabaseClient {
+  if (!supabase) {
+    throw new Error(SUPABASE_CONFIG_ERROR);
+  }
+  return supabase;
+}

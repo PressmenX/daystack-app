@@ -2,17 +2,20 @@ import {
   MAX_ACTIVITY_NAME_LENGTH,
   TIME_INPUT_REGEX,
 } from '../../constants/appConstants';
-import { UI_MESSAGES } from '../../constants/messages';
 
 export const MAX_ACTIVITIES_PER_FORM = 10;
 
+const NAME_REQUIRED_MESSAGE = 'Nama aktivitas wajib diisi.';
+const NAME_MAX_MESSAGE = 'Nama aktivitas maksimal 120 karakter.';
+const START_TIME_INVALID_MESSAGE = 'Format jam tidak valid.';
+
 export const ACTIVITY_NAME_VALIDATION = {
-  required: UI_MESSAGES.ACTIVITY.NAME_REQUIRED,
+  required: NAME_REQUIRED_MESSAGE,
   validate: (value: string) =>
-    value.trim().length > 0 || UI_MESSAGES.ACTIVITY.NAME_REQUIRED,
+    value.trim().length > 0 || NAME_REQUIRED_MESSAGE,
   maxLength: {
     value: MAX_ACTIVITY_NAME_LENGTH,
-    message: UI_MESSAGES.ACTIVITY.NAME_MAX,
+    message: NAME_MAX_MESSAGE,
   },
 };
 
@@ -20,5 +23,5 @@ export const ACTIVITY_START_TIME_VALIDATION = {
   validate: (value: string) =>
     !value ||
     TIME_INPUT_REGEX.test(value) ||
-    UI_MESSAGES.ACTIVITY.START_TIME_INVALID,
+    START_TIME_INVALID_MESSAGE,
 };

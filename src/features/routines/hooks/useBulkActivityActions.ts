@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
+import { getErrorMessage } from '../../../common/errorUtils';
 import { useToast } from '../../../common/useToast';
 import { UI_MESSAGES } from '../../../constants/messages';
 import { activityService } from '../activityService';
@@ -16,6 +17,18 @@ interface UseBulkActivityActionsProps {
   userId: string;
   setActivities: Dispatch<SetStateAction<Activity[]>>;
   setIsMutating: Dispatch<SetStateAction<boolean>>;
+}
+
+function getBulkFailureMessage(
+  failures: Array<{ reason: unknown }>,
+): string | null {
+  if (failures.length === 0) {
+    return null;
+  }
+  return getErrorMessage(
+    failures[0].reason,
+    UI_MESSAGES.ACTIVITY.MUTATION_ERROR,
+  );
 }
 
 export function useBulkActivityActions({
@@ -39,7 +52,9 @@ export function useBulkActivityActions({
       setIsMutating(true);
       try {
         const nextPosition =
-          activities.length > 0 ? activities[activities.length - 1].position + 1 : 0;
+          activities.length > 0
+            ? Math.max(...activities.map((activity) => activity.position)) + 1
+            : 0;
         const created = await activityService.createActivities({
           routineId: routine.id,
           userId,
@@ -49,7 +64,10 @@ export function useBulkActivityActions({
         setActivities((prev) => [...prev, ...created]);
         return true;
       } catch (err) {
-        const message = err instanceof Error ? err.message : UI_MESSAGES.ACTIVITY.MUTATION_ERROR;
+        const message = getErrorMessage(
+          err,
+          UI_MESSAGES.ACTIVITY.MUTATION_ERROR,
+        );
         showToast(message, 'error');
         return false;
       } finally {
@@ -112,14 +130,9 @@ export function useBulkActivityActions({
           })
         );
 
-        if (failedActivities.length > 0) {
-          const firstFailure = failedActivities[0].reason;
-          showToast(
-            firstFailure instanceof Error
-              ? firstFailure.message
-              : UI_MESSAGES.ACTIVITY.MUTATION_ERROR,
-            'error'
-          );
+        const failureMessage = getBulkFailureMessage(failedActivities);
+        if (failureMessage) {
+          showToast(failureMessage, 'error');
         }
 
         return { failedIds: [...failedIds] };
@@ -154,19 +167,12 @@ export function useBulkActivityActions({
         });
 
         setActivities((prev) =>
-          prev
-            .filter((item) => !deletedIds.has(item.id))
-            .map((item, index) => ({ ...item, position: index }))
+          prev.filter((item) => !deletedIds.has(item.id))
         );
 
-        if (failedActivities.length > 0) {
-          const firstFailure = failedActivities[0].reason;
-          showToast(
-            firstFailure instanceof Error
-              ? firstFailure.message
-              : UI_MESSAGES.ACTIVITY.MUTATION_ERROR,
-            'error'
-          );
+        const failureMessage = getBulkFailureMessage(failedActivities);
+        if (failureMessage) {
+          showToast(failureMessage, 'error');
         }
 
         return { failedIds: failedActivities.map((item) => item.id) };
@@ -182,21 +188,23 @@ export function useBulkActivityActions({
       setIsMutating(true);
       try {
         const orderedIds = orderedActivities.map((item) => item.id);
-        await activityService.reorderActivities(orderedIds, userId);
+        await activityService.reorderActivities(orderedIds);
         setActivities(
           orderedActivities.map((item, index) => ({ ...item, position: index }))
         );
         return true;
       } catch (err) {
-        const message =
-          err instanceof Error ? err.message : 'Gagal menyimpan urutan aktivitas.';
+        const message = getErrorMessage(
+          err,
+          'Gagal menyimpan urutan aktivitas.',
+        );
         showToast(message, 'error');
         return false;
       } finally {
         setIsMutating(false);
       }
     },
-    [setActivities, setIsMutating, showToast, userId]
+    [setActivities, setIsMutating, showToast]
   );
 
   return { addActivities, completeActivities, deleteActivities, saveOrder };

@@ -1,6 +1,6 @@
 import { AlertTriangle } from 'lucide-react';
-import { UI_MESSAGES } from '../../constants/messages';
-import { useModalHistory } from '../useModalHistory';
+import { UI_MESSAGES } from '../../../constants/messages';
+import { useModalHistory } from '../../../common/useModalHistory';
 
 interface ConfirmModalProps {
   open: boolean;

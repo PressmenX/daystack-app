@@ -1,8 +1,7 @@
-import { ArrowLeft, Check, Trash2 } from "lucide-react";
-import { Calendar } from "lucide-react";
-import { APP_BRAND_UPPER, APP_VERSION } from "../../constants/appConstants";
-import type { AuthUser } from "../common.types";
-import { AppHeaderAccountMenu } from "./AppHeaderAccountMenu";
+import { ArrowLeft, Calendar, Check, Trash2 } from 'lucide-react';
+import { APP_BRAND_UPPER, APP_VERSION } from '../../../constants/appConstants';
+import type { AuthUser } from '../../../common/common.types';
+import { AppHeaderAccountMenu } from './AppHeaderAccountMenu';
 
 interface AppHeaderProps {
   dateLabel: string;
@@ -49,8 +48,8 @@ export function AppHeader({
                 data-mode-control
                 onClick={onCompleteSelected}
                 disabled={selectedCount === 0 || isMutating}
-                aria-label="Tandai tugas terpilih selesai"
-                title="Tandai tugas terpilih selesai"
+                aria-label="Tandai aktivitas terpilih selesai"
+                title="Tandai aktivitas terpilih selesai"
                 className="flex h-11 w-11 items-center justify-center rounded-full text-content-muted transition-colors hover:text-content focus-visible:outline-2 focus-visible:outline-content-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Check className="h-5 w-5" />
@@ -60,8 +59,8 @@ export function AppHeader({
                 data-mode-control
                 onClick={onDeleteSelected}
                 disabled={selectedCount === 0 || isMutating}
-                aria-label="Hapus tugas terpilih"
-                title="Hapus tugas terpilih"
+                aria-label="Hapus aktivitas terpilih"
+                title="Hapus aktivitas terpilih"
                 className="flex h-11 w-11 items-center justify-center rounded-full text-content-muted transition-colors hover:text-content focus-visible:outline-2 focus-visible:outline-content-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Trash2 className="h-5 w-5" />

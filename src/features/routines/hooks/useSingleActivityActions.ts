@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
+import { getErrorMessage } from '../../../common/errorUtils';
 import { useToast } from '../../../common/useToast';
 import { UI_MESSAGES } from '../../../constants/messages';
 import { activityService } from '../activityService';
@@ -32,7 +33,10 @@ export function useSingleActivityActions({
         );
         return true;
       } catch (err) {
-        const message = err instanceof Error ? err.message : UI_MESSAGES.ACTIVITY.MUTATION_ERROR;
+        const message = getErrorMessage(
+          err,
+          UI_MESSAGES.ACTIVITY.MUTATION_ERROR,
+        );
         showToast(message, 'error');
         return false;
       } finally {
@@ -66,7 +70,10 @@ export function useSingleActivityActions({
             item.id === activity.id ? { ...item, is_completed: activity.is_completed } : item
           )
         );
-        const message = err instanceof Error ? err.message : UI_MESSAGES.ACTIVITY.MUTATION_ERROR;
+        const message = getErrorMessage(
+          err,
+          UI_MESSAGES.ACTIVITY.MUTATION_ERROR,
+        );
         showToast(message, 'error');
         return false;
       }
@@ -80,13 +87,14 @@ export function useSingleActivityActions({
       try {
         await activityService.deleteActivity(activityId, userId);
         setActivities((prev) =>
-          prev
-            .filter((item) => item.id !== activityId)
-            .map((item, index) => ({ ...item, position: index }))
+          prev.filter((item) => item.id !== activityId)
         );
         return true;
       } catch (err) {
-        const message = err instanceof Error ? err.message : UI_MESSAGES.ACTIVITY.MUTATION_ERROR;
+        const message = getErrorMessage(
+          err,
+          UI_MESSAGES.ACTIVITY.MUTATION_ERROR,
+        );
         showToast(message, 'error');
         return false;
       } finally {

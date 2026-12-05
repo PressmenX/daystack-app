@@ -1,5 +1,5 @@
-import { UI_MESSAGES } from "../../../constants/messages";
-import type { RoutineProgress } from "../routine.types";
+import { UI_MESSAGES } from '../../../constants/messages';
+import type { RoutineProgress } from '../routine.types';
 
 interface ProgressCardProps {
   progress: RoutineProgress;
@@ -18,7 +18,7 @@ export function ProgressCard({
 
   const isAllCompleted = totalCount > 0 && remainingCount === 0;
   const cardClass = `relative overflow-hidden rounded-2xl border border-border/80 p-3 shadow-sm transition-colors sm:p-4 ${
-    isAllCompleted ? "bg-brand" : "bg-surface"
+    isAllCompleted ? 'bg-brand' : 'bg-surface'
   }`;
 
   if (isLoading) {
@@ -57,7 +57,7 @@ export function ProgressCard({
         <div className="flex items-center justify-between gap-3">
           <p
             className={`text-xs font-bold tracking-[0.12em] ${
-              isAllCompleted ? "text-white/70" : "text-content-muted"
+              isAllCompleted ? 'text-white/70' : 'text-content-muted'
             }`}
           >
             {UI_MESSAGES.DASHBOARD.ROUTINE_SECTION_TITLE}
@@ -65,7 +65,7 @@ export function ProgressCard({
           <div className="flex shrink-0 items-center gap-2">
             <span
               className={`whitespace-nowrap text-xs font-semibold tabular-nums ${
-                isAllCompleted ? "text-white" : "text-content-secondary"
+                isAllCompleted ? 'text-white' : 'text-content-secondary'
               }`}
             >
               {completedCount}/{totalCount} Selesai
@@ -80,20 +80,20 @@ export function ProgressCard({
           aria-valuemin={0}
           aria-valuemax={100}
           className={`relative mt-3 h-5 overflow-hidden rounded-full ${
-            isAllCompleted ? "bg-white/25" : "bg-brand/15"
+            isAllCompleted ? 'bg-white/25' : 'bg-brand/15'
           }`}
         >
           <div
             aria-hidden="true"
             className={`absolute inset-y-0 left-0 rounded-full transition-[width] duration-300 ${
-              isAllCompleted ? "bg-white" : "bg-brand"
+              isAllCompleted ? 'bg-white' : 'bg-brand'
             }`}
             style={{ width: `${percentage}%` }}
           />
           <span
             aria-hidden="true"
             className={`absolute inset-0 flex items-center justify-center whitespace-nowrap text-[11px] font-bold tabular-nums ${
-              isAllCompleted || percentage <= 50 ? "text-brand" : "text-white"
+              isAllCompleted || percentage <= 50 ? 'text-brand' : 'text-white'
             }`}
           >
             {percentage}%
@@ -110,7 +110,7 @@ export function ProgressCard({
             >
               {isMutating
                 ? UI_MESSAGES.ACTIVITY.DELETING
-                : "Hapus Semua Tugas"}
+                : 'Hapus Semua Aktivitas'}
             </button>
           </div>
         ) : null}

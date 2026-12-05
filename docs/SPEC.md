@@ -1,8 +1,8 @@
 # Daystack: Spesifikasi
 
-- **Versi Document**: 0.16 (*draf*)
-- **Versi App** : 1.3.4
-- **Updated** : 29 November 2026
+- **Versi Document**: 0.17 (*draf*)
+- **Versi App** : 1.3.5
+- **Updated** : 5 Desember 2026
 - **Platform** : Web responsif dengan pendekatan mobile-first.
 - **Bahasa Antarmuka** : Indonesia
 - **Tech Stack**
@@ -50,6 +50,7 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 - F-05 Tambah, ubah, dan hapus Activity
 - F-06 Pengaturan urutan Activity
 - F-12 Pengelolaan banyak Activity sekaligus
+- F-13 Penambahan beberapa Activity sekaligus
 
 ### Post-MVP
 
@@ -61,7 +62,6 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 - F-09 Decision Block
 - F-10 Condition Block
 - F-11 Push notifikasi dan reminder
-- F-13 Penambahan beberapa Activity sekaligus
 
 ---
 
@@ -168,6 +168,7 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 #### Rule
 
 - Setiap pengguna hanya boleh memiliki satu Routines dengan `kind = 'global'`.
+- Indeks unik parsial pada `(user_id)` membatasi satu baris Global Routine per pengguna.
 
 ### Tabel `activities`
 
@@ -181,6 +182,11 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 | is_completed | boolean | Default `false`. Hanya bermakna pada mode checklist. Diubah secara manual oleh pengguna. |
 | position | integer | Urutan dalam Routines. Diperbarui melalui drag-and-drop. |
 | created_at | timestamptz | Default `now()`. |
+
+### RPC
+
+- `reorder_activities(uuid[])` memperbarui urutan Activity dalam satu transaksi.
+- Fungsi menggunakan `SECURITY INVOKER`, hanya memperbarui baris dengan `user_id = auth.uid()`, dan membatalkan seluruh operasi jika jumlah baris yang diperbarui tidak sama dengan jumlah ID yang dikirim.
 
 ### Access Policy
 
