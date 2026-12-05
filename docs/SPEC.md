@@ -1,6 +1,6 @@
 # Daystack: Spesifikasi
 
-- **Versi Document**: 0.17 (*draf*)
+- **Versi Document**: 0.18 (*draf*)
 - **Versi App** : 1.3.5
 - **Updated** : 5 Desember 2026
 - **Platform** : Web responsif dengan pendekatan mobile-first.
@@ -22,7 +22,7 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 ### Pages
 
 - **Login & Register:** Halaman publik untuk login dan register.
-- **Dasbor :** Halaman yang menampilkan Card Progress, timeline Global Routines, dan tombol Add Activity.
+- **Dasbor :** Halaman yang menampilkan Card Progress, timeline Global Routines, tombol Add Activity, tanggal saat ini, dan menu akun untuk keluar.
 
 ---
 
@@ -70,6 +70,9 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 #### F-01 Login dan register akun
 
 - Pengguna dapat melakukan register dan login dengan email dan password melalui Supabase Auth.
+- Nama panggilan saat register bersifat opsional dan dibatasi maksimal 60 karakter.
+- Kata sandi harus memiliki panjang minimal 6 karakter.
+- Jika Supabase tidak mengembalikan session saat registrasi, Daystack tidak menganggap pengguna telah login, meminta pengguna mengonfirmasi email, lalu mengarahkannya ke halaman Login.
 - Daystack harus mengizinkan akses ke Dasbor hanya setelah pengguna login.
 - Daystack harus mengarahkan pengguna yang belum login ke halaman Login.
 
@@ -140,7 +143,7 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 - Pengguna dapat memilih beberapa Activity dalam mode edit.
 - Pengguna dapat menyelesaikan semua Activity yang dipilih sekaligus.
 - Pengguna dapat menghapus beberapa Activity yang dipilih sekaligus.
-- Pengguna dapat menghapus semua Activity melalui tombol Clear All.
+- Setelah semua Activity selesai, pengguna dapat menghapus seluruh Activity melalui tombol Clear All.
 - Nama Activity harus memiliki panjang maksimal 120 karakter.
 
 #### F-13 Penambahan beberapa Activity sekaligus
