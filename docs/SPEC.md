@@ -1,8 +1,8 @@
 # Daystack: Spesifikasi
 
-- **Versi Document**: 0.18 (*draf*)
-- **Versi App** : 1.3.5
-- **Updated** : 5 Desember 2026
+- **Versi Document**: 0.22 (*draf*)
+- **Versi App** : 1.3.7
+- **Updated** : 6 Desember 2026
 - **Platform** : Web responsif dengan pendekatan mobile-first.
 - **Bahasa Antarmuka** : Indonesia
 - **Tech Stack**
@@ -17,12 +17,16 @@
 
 Daystack adalah aplikasi untuk menyusun rutinitas harian dalam bentuk urutan aktivitas, terinspirasi dari konsep habit stacking. Pengguna menyusun aktivitas secara berurutan dalam sebuah rutinitas dan melihatnya sebagai timeline. Pada mode checklist, pengguna menandai aktivitas yang telah selesai.
 
-Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya dapat mengakses data miliknya sendiri.
+Daystack memiliki satu peran, yaitu pengguna terdaftar.
 
 ### Pages
 
 - **Login & Register:** Halaman publik untuk login dan register.
 - **Dasbor :** Halaman yang menampilkan Card Progress, timeline Global Routines, tombol Add Activity, tanggal saat ini, dan menu akun untuk keluar.
+
+### Feedback
+
+Daystack menampilkan toast netral selebar viewport di bagian bawah untuk hasil autentikasi dan aksi massal, serta kegagalan operasi Activity. Toast beranimasi masuk dari bawah dan hilang otomatis setelah 3.2 detik.
 
 ---
 
@@ -105,12 +109,12 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 - Pengguna dapat menambah Activity.
 - Pengguna dapat mengubah Activity.
 - Pengguna dapat menghapus Activity.
-- Form Add harus memuat Nama dan Jam mulai. Nilai isCompleted diinisialisasi `false` saat Activity dibuat dan diubah terpisah melalui checklist.
-- Pada Default Activity, hanya Nama yang wajib diisi. Field lain dapat dikosongkan.
-- Form harus menolak pengiriman bila Nama kosong.
+- Penghapusan Activity harus meminta konfirmasi sebelum diproses.
+- Form Add harus memuat Nama dan Jam mulai. Nilai isCompleted diinisialisasi `false` saat Activity dibuat. Status dapat diubah melalui checklist atau aksi terpisah pada form edit Activity.
+- Pada Default Activity, hanya Nama yang wajib diisi dan form harus menolak pengiriman bila Nama kosong. Field lain dapat dikosongkan.
 - Nama Activity dibatasi maksimal 120 karakter.
 - Field Activity terdiri dari:
-    - Nama, wajib diisi.
+    - Nama.
     - Jam mulai, opsional dan hanya berfungsi sebagai tampilan.
     - isCompleted, opsional dan hanya berlaku pada mode checklist.
 
@@ -144,7 +148,6 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 - Pengguna dapat menyelesaikan semua Activity yang dipilih sekaligus.
 - Pengguna dapat menghapus beberapa Activity yang dipilih sekaligus.
 - Setelah semua Activity selesai, pengguna dapat menghapus seluruh Activity melalui tombol Clear All.
-- Nama Activity harus memiliki panjang maksimal 120 karakter.
 
 #### F-13 Penambahan beberapa Activity sekaligus
 
@@ -170,8 +173,7 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 
 #### Rule
 
-- Setiap pengguna hanya boleh memiliki satu Routines dengan `kind = 'global'`.
-- Indeks unik parsial pada `(user_id)` membatasi satu baris Global Routine per pengguna.
+- Indeks unik parsial pada `(user_id)` memastikan setiap pengguna hanya memiliki satu Routines dengan `kind = 'global'`.
 
 ### Tabel `activities`
 
@@ -181,7 +183,7 @@ Daystack memiliki satu peran, yaitu pengguna terdaftar. Setiap pengguna hanya da
 | routine_id | uuid | Relasi ke `routines`. |
 | user_id | uuid | Relasi ke `auth.users`, untuk menyederhanakan kebijakan RLS. |
 | name | text | Wajib diisi. |
-| start_time | time | Opsional. Wajib diisi pada Time Activity dan divalidasi di form. |
+| start_time | time | Opsional. Wajib diisi pada Time Activity. |
 | is_completed | boolean | Default `false`. Hanya bermakna pada mode checklist. Diubah secara manual oleh pengguna. |
 | position | integer | Urutan dalam Routines. Diperbarui melalui drag-and-drop. |
 | created_at | timestamptz | Default `now()`. |
