@@ -5,7 +5,6 @@ import { formatIndonesianDate } from '../../../common/dateUtils';
 import { useRoutineWorkspaceController } from '../hooks/useRoutineWorkspaceController';
 import { ActivityFormModal } from './ActivityFormModal';
 import { ActivityTimeline } from './ActivityTimeline';
-import { ModeInfoPopup } from './ModeInfoPopup';
 import { ProgressCard } from './ProgressCard';
 
 interface RoutineWorkspaceProps {
@@ -36,47 +35,37 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
   );
 
   return (
-    <div
-      className={`bg-surface-subtle ${
-        mode === 'edit'
-          ? 'flex h-dvh flex-col overflow-hidden'
-          : 'min-h-screen pb-24 lg:pb-12'
-      }`}
-    >
+    <div className="min-h-screen bg-surface-subtle pb-24 lg:pb-12">
       <AppHeader
         dateLabel={formatIndonesianDate()}
         user={user}
         onLogout={onLogout}
         isEditMode={mode === 'edit'}
         selectedCount={controller.selectedIds.size}
+        activityCount={routine.activities.length}
+        completedCount={routine.progress.completedCount}
         isMutating={routine.isMutating}
         onExitEditMode={() => void controller.exitEditMode()}
         onCompleteSelected={() => void controller.handleCompleteSelected()}
         onDeleteSelected={() => controller.setBulkDeleteConfirmOpen(true)}
+        onCompleteAllActivities={controller.handleCompleteAll}
+        onRequestDeleteAll={() => controller.setClearAllConfirmOpen(true)}
+        onRequestDeleteCompleted={() =>
+          controller.setDeleteCompletedConfirmOpen(true)
+        }
       />
 
-      {mode === 'edit' ? (
-        <ModeInfoPopup message="Mode edit aktif. Pilih aktivitas melalui titik timeline, lalu tahan dan geser pegangan titik enam untuk mengatur urutan." />
-      ) : null}
 
       <main
-        className={
-          mode === 'edit'
-            ? 'mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col px-4 pb-2 pt-16 sm:px-6 lg:px-8 lg:pt-14'
-            : 'mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8'
-        }
+        className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${
+          mode === 'edit' ? 'pt-4 lg:pt-4' : 'pt-6 lg:pt-8'
+        }`}
       >
-        <div
-          className={
-            mode === 'edit'
-              ? 'flex h-full min-h-0 flex-col lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-8'
-              : 'space-y-1 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6 lg:space-y-0'
-          }
-        >
+        <div className="space-y-1 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6 lg:space-y-0">
           <div
             className={
               mode === 'edit'
-                ? 'shrink-0 lg:col-span-5 lg:self-start'
+                ? 'space-y-5 lg:col-span-5'
                 : 'space-y-5 lg:sticky lg:top-24 lg:col-span-5'
             }
           >
@@ -88,24 +77,11 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
             />
           </div>
 
-          <div
-            className={
-              mode === 'edit'
-                ? 'fixed left-1/2 top-36 bottom-4 z-40 flex w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 flex-col rounded-2xl bg-surface p-4 shadow-xl'
-                : 'lg:col-span-7'
-            }
-          >
+          <div className="lg:col-span-7">
             {timeline}
           </div>
         </div>
       </main>
-
-      {mode === 'edit' ? (
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-20 bg-neutral/45 backdrop-blur-[1px]"
-        />
-      ) : null}
 
       <ActivityFormModal
         open={controller.formOpen}
@@ -146,6 +122,16 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
         isLoading={routine.isMutating}
         onConfirm={controller.handleClearAll}
         onCancel={() => controller.setClearAllConfirmOpen(false)}
+      />
+
+      <ConfirmModal
+        open={controller.deleteCompletedConfirmOpen}
+        title="Hapus tugas yang sudah selesai?"
+        description="Tugas yang sudah selesai akan dihapus permanen. Tugas yang belum selesai tidak akan terhapus."
+        confirmLabel="Hapus"
+        isLoading={routine.isMutating}
+        onConfirm={controller.handleDeleteCompleted}
+        onCancel={() => controller.setDeleteCompletedConfirmOpen(false)}
       />
     </div>
   );

@@ -58,7 +58,6 @@ export function ActivityTimeline({
   return (
     <section
       aria-label={UI_MESSAGES.DASHBOARD.ROUTINE_SECTION_TITLE}
-      className={isEditMode ? 'flex h-full min-h-0 flex-col' : ''}
     >
       <div className="mb-4 flex justify-end">
         <TimelineActions
@@ -79,42 +78,34 @@ export function ActivityTimeline({
       ) : null}
 
       {!isLoading && !error && activities.length > 0 ? (
-        <div
-          className={
-            isEditMode
-              ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6'
-              : ''
-          }
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          autoScroll={false}
+          onDragEnd={onDragEnd}
         >
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            autoScroll={false}
-            onDragEnd={onDragEnd}
+          <SortableContext
+            items={timelineActivities.map((item) => item.id)}
+            strategy={verticalListSortingStrategy}
           >
-            <SortableContext
-              items={timelineActivities.map((item) => item.id)}
-              strategy={verticalListSortingStrategy}
-            >
-              <ol className="list-none p-0">
-                {timelineActivities.map((activity, index) => (
-                  <ActivityTimelineItem
-                    key={activity.id}
-                    activity={activity}
-                    isFirst={index === 0}
-                    isLast={index === timelineActivities.length - 1}
-                    isNext={activity.id === firstPendingId}
-                    isSelected={selectedIds.has(activity.id)}
-                    mode={mode}
-                    onSelect={onSelect}
-                    onOpenDetails={onOpenDetails}
-                    onToggleCompletion={onToggleCompletion}
-                  />
-                ))}
-              </ol>
-            </SortableContext>
-          </DndContext>
-        </div>
+            <ol className="list-none p-0">
+              {timelineActivities.map((activity, index) => (
+                <ActivityTimelineItem
+                  key={activity.id}
+                  activity={activity}
+                  isFirst={index === 0}
+                  isLast={index === timelineActivities.length - 1}
+                  isNext={activity.id === firstPendingId}
+                  isSelected={selectedIds.has(activity.id)}
+                  mode={mode}
+                  onSelect={onSelect}
+                  onOpenDetails={onOpenDetails}
+                  onToggleCompletion={onToggleCompletion}
+                />
+              ))}
+            </ol>
+          </SortableContext>
+        </DndContext>
       ) : null}
 
     </section>

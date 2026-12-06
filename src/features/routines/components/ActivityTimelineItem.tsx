@@ -45,9 +45,9 @@ export function ActivityTimelineItem({
         transform: CSS.Transform.toString(transform),
         transition,
       }}
-      className={`relative mb-1 flex items-stretch gap-0 ${
-        isDragging ? 'z-20' : 'z-10'
-      }`}
+      className={`relative mb-1 flex items-stretch ${
+        isEditMode ? 'gap-2' : 'gap-0'
+      } ${isDragging ? 'z-20' : 'z-10'}`}
     >
       <div
         className="relative flex w-6 shrink-0 items-center justify-end"
@@ -79,6 +79,7 @@ export function ActivityTimelineItem({
       <ActivityTimelineCard
         activity={activity}
         isEditMode={isEditMode}
+        isSelected={isSelected}
         isNext={isNext}
         isDragging={isDragging}
         dragAttributes={attributes}

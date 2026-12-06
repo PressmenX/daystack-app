@@ -105,15 +105,15 @@ export function ActivityCreateForm({
         </SortableContext>
       </DndContext>
 
-      <div className="flex justify-center pt-1">
+      <div className="flex justify-center">
         <button
           type="button"
           onClick={() => append({ name: '', start_time: '' })}
           disabled={fields.length >= MAX_ACTIVITIES_PER_FORM}
           aria-label="Tambah aktivitas"
-          className="flex min-h-11 w-12 items-center justify-center rounded-xl border border-brand/40 bg-surface text-brand hover:bg-brand/10 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex size-8 items-center justify-center rounded-full border border-brand/40 bg-surface text-brand hover:bg-brand/10 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <Plus className="h-5 w-5" />
+          <Plus className="size-5" />
         </button>
       </div>
 

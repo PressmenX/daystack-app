@@ -1,5 +1,6 @@
 import { Pencil, Plus } from 'lucide-react';
 import { UI_MESSAGES } from '../../../constants/messages';
+import { useToast } from '../../../common/useToast';
 
 interface TimelineActionsProps {
   isEditMode: boolean;
@@ -12,22 +13,23 @@ export function TimelineActions({
   onEnterEdit,
   onAdd,
 }: TimelineActionsProps) {
-  if (isEditMode) {
-    return null;
-  }
+  const { toasts } = useToast();
+  const isToastVisible = toasts.length > 0;
 
   return (
     <>
       <div className="hidden items-center gap-2 lg:flex">
-        <button
-          type="button"
-          aria-label="Edit"
-          title="Edit"
-          onClick={onEnterEdit}
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-brand bg-brand text-brand-content shadow-lg ring-2 ring-brand/30 transition-colors hover:brightness-110 focus-visible:outline-2 focus-visible:outline-brand"
-        >
-          <Pencil className="h-5 w-5" />
-        </button>
+        {!isEditMode ? (
+          <button
+            type="button"
+            aria-label="Edit"
+            title="Edit"
+            onClick={onEnterEdit}
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-brand bg-brand text-brand-content shadow-lg ring-2 ring-brand/30 transition-colors hover:brightness-110 focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            <Pencil className="h-5 w-5" />
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={onAdd}
@@ -38,16 +40,22 @@ export function TimelineActions({
         </button>
       </div>
 
-      <div className="fixed bottom-6 right-5 z-30 flex flex-col items-center gap-3 lg:hidden">
-        <button
-          type="button"
-          aria-label="Edit"
-          title="Edit"
-          onClick={onEnterEdit}
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-brand bg-brand text-brand-content shadow-lg ring-2 ring-brand/30 transition-colors hover:brightness-110 focus-visible:outline-2 focus-visible:outline-brand"
-        >
-          <Pencil className="h-5 w-5" />
-        </button>
+      <div
+        className={`fixed ${
+          isToastVisible ? 'bottom-16' : 'bottom-6'
+        } right-5 z-30 flex flex-col items-center gap-3 transition-all duration-300 ease-out lg:hidden`}
+      >
+        {!isEditMode ? (
+          <button
+            type="button"
+            aria-label="Edit"
+            title="Edit"
+            onClick={onEnterEdit}
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-brand bg-brand text-brand-content shadow-lg ring-2 ring-brand/30 transition-colors hover:brightness-110 focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            <Pencil className="h-5 w-5" />
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={onAdd}

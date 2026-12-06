@@ -8,6 +8,7 @@ import type { Activity } from '../routine.types';
 interface ActivityTimelineCardProps {
   activity: Activity;
   isEditMode: boolean;
+  isSelected: boolean;
   isNext: boolean;
   isDragging: boolean;
   dragAttributes: DraggableAttributes;
@@ -19,6 +20,7 @@ interface ActivityTimelineCardProps {
 export function ActivityTimelineCard({
   activity,
   isEditMode,
+  isSelected,
   isNext,
   isDragging,
   dragAttributes,
@@ -31,7 +33,11 @@ export function ActivityTimelineCard({
   return (
     <div
       data-activity-card
-      className="flex min-h-11 min-w-0 flex-1 items-stretch gap-1 overflow-visible border-none bg-transparent shadow-none"
+      className={`flex min-h-11 min-w-0 flex-1 items-stretch gap-1 overflow-visible bg-transparent shadow-none ${
+        isEditMode && isSelected
+          ? 'rounded-xl border border-info'
+          : 'border-none'
+      }`}
     >
       <button
         type="button"

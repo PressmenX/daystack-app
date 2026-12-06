@@ -42,7 +42,7 @@ export function ActivityTimelineNode({
           className="absolute left-1/2 top-1/2 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-info"
         >
           {isSelected ? (
-            <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-info text-info-content shadow-[0_0_0_3px_rgba(37,99,235,0.28)]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-info text-info-content">
               <Check className="h-4 w-4 stroke-3" />
             </span>
           ) : (
