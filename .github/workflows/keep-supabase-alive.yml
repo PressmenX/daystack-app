@@ -23,9 +23,18 @@ jobs:
 
       - name: Ping Supabase
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
         run: |
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "::error::Missing Supabase URL. Add SUPABASE_URL or VITE_SUPABASE_URL as a repository secret."
+            exit 1
+          fi
+          if [ -z "$SUPABASE_KEY" ]; then
+            echo "::error::Missing Supabase key. Add SUPABASE_PUBLISHABLE_KEY or VITE_SUPABASE_ANON_KEY as a repository secret."
+            exit 1
+          fi
+
           node <<'NODE'
           const { createClient } = require('@supabase/supabase-js');
 
