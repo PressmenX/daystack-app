@@ -1,6 +1,5 @@
 import {
   ArrowLeft,
-  Calendar,
   Check,
   MoreVertical,
   Trash2,
@@ -83,8 +82,8 @@ export function AppHeader({
   }, [actionsMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-100">
-      <div className="relative z-10 mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 border-b border-border/80 bg-surface-subtle/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header>
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 border-b border-outline-variant/40 bg-surface-container-lowest px-2 py-2 shadow-sm">
         {isEditMode ? (
           <div className="flex w-full items-center justify-between">
             <button
@@ -187,7 +186,7 @@ export function AppHeader({
           <>
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex size-8 shrink-0 items-center justify-center  bg-brand text-brand-content shadow-sm rounded-md">
+                <div className="hidden size-8 shrink-0 items-center justify-center rounded-md bg-brand text-brand-content shadow-sm sm:flex">
                   <img
                     src="/icon-192x192.png"
                     alt="Logo Daystack"
@@ -195,16 +194,15 @@ export function AppHeader({
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <p className="text-xs font-bold tracking-[0.14em] text-brand">
+                  <div className="flex items-center gap-2">
+                    <h1 className="font-headline text-base leading-5 font-bold tracking-tight text-brand">
                       {APP_BRAND_UPPER}
-                    </p>
-                    <span className="badge badge-outline badge-xs text-[10px] font-semibold text-content-disabled">
+                    </h1>
+                    <span className="inline-flex items-center rounded-full border border-outline bg-surface px-2 py-0.5 font-mono text-xs font-medium tabular-nums text-content-secondary">
                       {APP_VERSION}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 text-xs font-semibold text-content-muted">
-                    <Calendar className="h-3.5 w-3.5 text-warning" />
+                  <div className="font-body text-xs leading-4 text-content-secondary">
                     <span>{dateLabel}</span>
                   </div>
                 </div>

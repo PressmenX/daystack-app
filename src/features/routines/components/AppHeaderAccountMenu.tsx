@@ -32,9 +32,9 @@ export function AppHeaderAccountMenu({
         onClick={() => setMenuOpen((previous) => !previous)}
         aria-label="Akun"
         aria-expanded={menuOpen}
-        className="flex min-h-8 min-w-8 items-center justify-center rounded-full bg-brand text-brand-content shadow-sm transition-all hover:brightness-70"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-brand-content transition-transform hover:opacity-95 active:scale-95"
       >
-        <span>{user.name[0]}</span>
+        <span className="font-headline text-sm font-semibold">{user.name[0]}</span>
       </button>
 
       {menuOpen ? (

@@ -1,3 +1,5 @@
+import { ChevronUp } from 'lucide-react';
+import { useState } from 'react';
 import type { AuthUser } from '../../../common/common.types';
 import { AppHeader } from './AppHeader';
 import { ConfirmModal } from './ConfirmModal';
@@ -7,6 +9,8 @@ import { ActivityFormModal } from './ActivityFormModal';
 import { ActivityTimeline } from './ActivityTimeline';
 import { ProgressCard } from './ProgressCard';
 
+const PROGRESS_VISIBILITY_STORAGE_KEY = 'daystack:global-routines-progress-visible';
+
 interface RoutineWorkspaceProps {
   user: AuthUser;
   onLogout: () => Promise<void>;
@@ -15,6 +19,18 @@ interface RoutineWorkspaceProps {
 export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
   const controller = useRoutineWorkspaceController(user.id);
   const { routine, mode } = controller;
+  const [isProgressVisible, setProgressVisible] = useState(
+    () => window.localStorage.getItem(PROGRESS_VISIBILITY_STORAGE_KEY) !== 'false',
+  );
+
+  function toggleProgressVisibility(): void {
+    const nextVisibility = !isProgressVisible;
+    window.localStorage.setItem(
+      PROGRESS_VISIBILITY_STORAGE_KEY,
+      String(nextVisibility),
+    );
+    setProgressVisible(nextVisibility);
+  }
 
   const timeline = (
     <ActivityTimeline
@@ -36,103 +52,150 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
 
   return (
     <div className="min-h-screen bg-surface-subtle pb-24 lg:pb-12">
-      <AppHeader
-        dateLabel={formatIndonesianDate()}
-        user={user}
-        onLogout={onLogout}
-        isEditMode={mode === 'edit'}
-        selectedCount={controller.selectedIds.size}
-        activityCount={routine.activities.length}
-        completedCount={routine.progress.completedCount}
-        isMutating={routine.isMutating}
-        onExitEditMode={() => void controller.exitEditMode()}
-        onCompleteSelected={() => void controller.handleCompleteSelected()}
-        onDeleteSelected={() => controller.setBulkDeleteConfirmOpen(true)}
-        onCompleteAllActivities={controller.handleCompleteAll}
-        onRequestDeleteAll={() => controller.setClearAllConfirmOpen(true)}
-        onRequestDeleteCompleted={() =>
-          controller.setDeleteCompletedConfirmOpen(true)
-        }
-      />
-
-
-      <main
-        className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${
-          mode === 'edit' ? 'pt-4 lg:pt-4' : 'pt-6 lg:pt-8'
-        }`}
-      >
-        <div className="space-y-1 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6 lg:space-y-0">
-          <div
-            className={
-              mode === 'edit'
-                ? 'space-y-5 lg:col-span-5'
-                : 'space-y-5 lg:sticky lg:top-24 lg:col-span-5'
-            }
-          >
-            <ProgressCard
-              progress={routine.progress}
+      <div className="mx-auto min-h-screen w-full max-w-md bg-surface-subtle lg:max-w-6xl">
+        <div className="sticky top-0 z-100 lg:static">
+          <div className="relative">
+            <AppHeader
+              dateLabel={formatIndonesianDate()}
+              user={user}
+              onLogout={onLogout}
+              isEditMode={mode === 'edit'}
+              selectedCount={controller.selectedIds.size}
+              activityCount={routine.activities.length}
+              completedCount={routine.progress.completedCount}
               isMutating={routine.isMutating}
-              isLoading={routine.isLoading}
-              onClearAll={() => controller.setClearAllConfirmOpen(true)}
+              onExitEditMode={() => void controller.exitEditMode()}
+              onCompleteSelected={() => void controller.handleCompleteSelected()}
+              onDeleteSelected={() => controller.setBulkDeleteConfirmOpen(true)}
+              onCompleteAllActivities={controller.handleCompleteAll}
+              onRequestDeleteAll={() => controller.setClearAllConfirmOpen(true)}
+              onRequestDeleteCompleted={() =>
+                controller.setDeleteCompletedConfirmOpen(true)
+              }
             />
-          </div>
-
-          <div className="lg:col-span-7">
-            {timeline}
+            <div
+              className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
+                isProgressVisible ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+              }`}
+            >
+              <div
+                aria-hidden={!isProgressVisible}
+                inert={!isProgressVisible}
+                className={`min-h-0 overflow-hidden transition-opacity duration-200 ${
+                  isProgressVisible
+                    ? 'opacity-100'
+                    : 'pointer-events-none opacity-0'
+                }`}
+              >
+                <ProgressCard
+                  idPrefix="mobile-progress"
+                  activities={routine.activities}
+                  progress={routine.progress}
+                  isLoading={routine.isLoading}
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-label={
+                isProgressVisible
+                  ? 'Sembunyikan progress bar'
+                  : 'Tampilkan progress bar'
+              }
+              aria-expanded={isProgressVisible}
+              onClick={toggleProgressVisibility}
+              className="absolute bottom-px left-1/2 z-20 inline-flex h-5 w-8 -translate-x-1/2 items-center justify-center rounded-full text-content-disabled transition-colors hover:bg-primary-container/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+            >
+              <ChevronUp
+                aria-hidden="true"
+                className={`h-4 w-4 transition-transform duration-300 ease-out ${
+                  isProgressVisible ? '' : 'rotate-180'
+                }`}
+              />
+            </button>
           </div>
         </div>
-      </main>
 
-      <ActivityFormModal
-        open={controller.formOpen}
-        editingActivity={controller.editingActivity}
-        isSubmitting={routine.isMutating}
-        onSubmitValues={controller.handleFormSubmit}
-        onSubmitManyValues={controller.handleBulkFormSubmit}
-        onToggleCompletion={controller.toggleActivity}
-        onRequestDelete={controller.setDeletingActivity}
-        onClose={controller.closeForm}
-      />
+        <main className="mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 lg:px-8 lg:pb-0 lg:pt-8">
+          <div
+            className={`flex flex-col gap-6 lg:grid lg:items-start ${
+              isProgressVisible
+                ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6'
+                : 'lg:grid-cols-[minmax(0,0fr)_minmax(0,1fr)] lg:gap-0'
+            }`}
+          >
+            <div
+              aria-hidden={!isProgressVisible}
+              inert={!isProgressVisible}
+              className={`hidden min-w-0 overflow-clip transition-opacity duration-300 ease-out lg:block ${
+                isProgressVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
+              }`}
+            >
+              <div className="space-y-5 lg:sticky lg:top-24">
+                <ProgressCard
+                  idPrefix="desktop-progress"
+                  activities={routine.activities}
+                  progress={routine.progress}
+                  isLoading={routine.isLoading}
+                />
+              </div>
+            </div>
 
-      <ConfirmModal
-        open={Boolean(controller.deletingActivity)}
-        title="Hapus Aktivitas?"
-        description="Aktivitas yang dihapus tidak dapat dikembalikan dari Global Routines Anda."
-        confirmLabel="Hapus"
-        isLoading={routine.isMutating}
-        onConfirm={controller.handleConfirmDelete}
-        onCancel={() => controller.setDeletingActivity(null)}
-      />
+            <div className="min-w-0">{timeline}</div>
+          </div>
+        </main>
 
-      <ConfirmModal
-        open={controller.bulkDeleteConfirmOpen}
-        title="Hapus aktivitas terpilih?"
-        description="Aktivitas terpilih yang dihapus tidak dapat dikembalikan."
-        confirmLabel="Hapus"
-        isLoading={routine.isMutating}
-        onConfirm={controller.handleDeleteSelected}
-        onCancel={() => controller.setBulkDeleteConfirmOpen(false)}
-      />
+        <ActivityFormModal
+          open={controller.formOpen}
+          editingActivity={controller.editingActivity}
+          isSubmitting={routine.isMutating}
+          onSubmitValues={controller.handleFormSubmit}
+          onSubmitManyValues={controller.handleBulkFormSubmit}
+          onToggleCompletion={controller.toggleActivity}
+          onRequestDelete={controller.setDeletingActivity}
+          onClose={controller.closeForm}
+        />
 
-      <ConfirmModal
-        open={controller.clearAllConfirmOpen}
-        title="Hapus semua aktivitas?"
-        description="Semua aktivitas akan dihapus permanen dan tidak dapat dikembalikan."
-        confirmLabel="Hapus"
-        isLoading={routine.isMutating}
-        onConfirm={controller.handleClearAll}
-        onCancel={() => controller.setClearAllConfirmOpen(false)}
-      />
+        <ConfirmModal
+          open={Boolean(controller.deletingActivity)}
+          title="Hapus Aktivitas?"
+          description="Aktivitas yang dihapus tidak dapat dikembalikan dari Global Routines Anda."
+          confirmLabel="Hapus"
+          isLoading={routine.isMutating}
+          onConfirm={controller.handleConfirmDelete}
+          onCancel={() => controller.setDeletingActivity(null)}
+        />
 
-      <ConfirmModal
-        open={controller.deleteCompletedConfirmOpen}
-        title="Hapus tugas yang sudah selesai?"
-        description="Tugas yang sudah selesai akan dihapus permanen. Tugas yang belum selesai tidak akan terhapus."
-        confirmLabel="Hapus"
-        isLoading={routine.isMutating}
-        onConfirm={controller.handleDeleteCompleted}
-        onCancel={() => controller.setDeleteCompletedConfirmOpen(false)}
-      />
+        <ConfirmModal
+          open={controller.bulkDeleteConfirmOpen}
+          title="Hapus aktivitas terpilih?"
+          description="Aktivitas terpilih yang dihapus tidak dapat dikembalikan."
+          confirmLabel="Hapus"
+          isLoading={routine.isMutating}
+          onConfirm={controller.handleDeleteSelected}
+          onCancel={() => controller.setBulkDeleteConfirmOpen(false)}
+        />
+
+        <ConfirmModal
+          open={controller.clearAllConfirmOpen}
+          title="Hapus semua aktivitas?"
+          description="Semua aktivitas akan dihapus permanen dan tidak dapat dikembalikan."
+          confirmLabel="Hapus"
+          isLoading={routine.isMutating}
+          onConfirm={controller.handleClearAll}
+          onCancel={() => controller.setClearAllConfirmOpen(false)}
+        />
+
+        <ConfirmModal
+          open={controller.deleteCompletedConfirmOpen}
+          title="Hapus tugas yang sudah selesai?"
+          description="Tugas yang sudah selesai akan dihapus permanen. Tugas yang belum selesai tidak akan terhapus."
+          confirmLabel="Hapus"
+          isLoading={routine.isMutating}
+          onConfirm={controller.handleDeleteCompleted}
+          onCancel={() => controller.setDeleteCompletedConfirmOpen(false)}
+        />
+      </div>
     </div>
   );
 }

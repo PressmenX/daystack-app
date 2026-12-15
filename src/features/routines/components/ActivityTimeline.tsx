@@ -58,8 +58,12 @@ export function ActivityTimeline({
   return (
     <section
       aria-label={UI_MESSAGES.DASHBOARD.ROUTINE_SECTION_TITLE}
+      className="flex flex-col gap-2"
     >
-      <div className="mb-4 flex justify-end">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="font-headline text-sm leading-5 font-semibold text-content lg:hidden">
+          Rutinitas Hari Ini
+        </h2>
         <TimelineActions
           isEditMode={isEditMode}
           onEnterEdit={onEnterEdit}
@@ -88,13 +92,16 @@ export function ActivityTimeline({
             items={timelineActivities.map((item) => item.id)}
             strategy={verticalListSortingStrategy}
           >
-            <ol className="list-none p-0">
+            <ol className="relative flex flex-col list-none p-0 pb-24">
               {timelineActivities.map((activity, index) => (
                 <ActivityTimelineItem
                   key={activity.id}
                   activity={activity}
                   isFirst={index === 0}
                   isLast={index === timelineActivities.length - 1}
+                  previousIsCompleted={
+                    index > 0 && timelineActivities[index - 1].is_completed
+                  }
                   isNext={activity.id === firstPendingId}
                   isSelected={selectedIds.has(activity.id)}
                   mode={mode}

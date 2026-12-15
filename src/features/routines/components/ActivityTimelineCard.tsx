@@ -33,59 +33,61 @@ export function ActivityTimelineCard({
   return (
     <div
       data-activity-card
-      className={`flex min-h-11 min-w-0 flex-1 items-stretch gap-1 overflow-visible bg-transparent shadow-none ${
-        isEditMode && isSelected
-          ? 'rounded-xl border border-info'
-          : 'border-none'
+      className={`flex min-w-0 items-center justify-between gap-3 py-2 transition-colors duration-150 ease-out ${
+        isEditMode && isSelected ? 'rounded-xl border border-info px-2' : ''
       }`}
     >
       <button
         type="button"
         onClick={() => onOpenDetails(activity)}
         aria-label={`Lihat detail aktivitas ${activity.name}`}
-        className="flex min-w-0 flex-1 items-center px-2 py-1 text-left focus-visible:outline-2 focus-visible:outline-brand"
+        className="flex min-w-0 flex-1 items-center text-left focus-visible:outline-2 focus-visible:outline-brand"
       >
-        <div className="min-w-0 flex-1">
-          {isNext || formattedTime ? (
-            <div className="mb-1 flex flex-wrap items-center gap-2">
-              {isNext ? (
-                <span className="rounded-md bg-warning px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-warning-content">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          {isNext ? (
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-badge-next px-2 py-0.5 text-on-badge-next shadow-sm">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-on-badge-next" />
+                <span className="font-label text-[10px] leading-3 font-semibold tracking-wide">
                   BERIKUTNYA
                 </span>
-              ) : null}
-              {formattedTime && !isEditMode ? (
-                <span
-                  aria-label={`Jam ${formattedTime}`}
-                  className={`text-xs font-semibold leading-none tabular-nums ${
-                    activity.is_completed
-                      ? 'text-brand/60'
-                      : isNext
-                        ? 'text-warning'
-                        : 'text-content-muted'
-                  }`}
-                >
-                  {formattedTime}
-                </span>
-              ) : null}
+              </span>
             </div>
           ) : null}
 
           <div className="flex flex-wrap items-center gap-2">
             <p
-              className={`wrap-break-word text-sm font-semibold sm:text-base ${
+              className={`wrap-break-word ${
                 activity.is_completed
-                  ? 'text-brand line-through decoration-2 decoration-brand/50 opacity-30'
-                  : 'text-content'
+                  ? 'font-title text-base leading-[22px] text-muted-ink line-through decoration-2 decoration-primary/60'
+                  : isNext
+                    ? 'font-headline text-base leading-6 font-bold tracking-tight text-on-tertiary-container'
+                      : 'font-title text-sm leading-5 text-content'
               }`}
             >
               {activity.name}
             </p>
             {isDragging ? (
-              <span className="rounded-md bg-warning-soft px-2 py-0.5 text-[10px] font-bold tracking-wide text-warning">
+              <span className="rounded-md bg-warning-soft px-2 py-0.5 text-xs font-bold tracking-wide text-warning-foreground">
                 DIGESER
               </span>
             ) : null}
           </div>
+
+          {formattedTime && !isEditMode ? (
+            <span
+              aria-label={`Jam ${formattedTime}`}
+              className={`font-mono text-xs leading-4 tabular-nums ${
+                activity.is_completed
+                  ? 'text-muted-ink'
+                  : isNext
+                    ? 'text-on-tertiary-container'
+                    : 'text-muted-ink'
+              }`}
+            >
+              {formattedTime}
+            </span>
+          ) : null}
         </div>
       </button>
 
@@ -96,25 +98,25 @@ export function ActivityTimelineCard({
           aria-checked={activity.is_completed}
           aria-label={`${activity.is_completed ? UI_MESSAGES.ACTIVITY.MARK_UNDONE_ACTION : UI_MESSAGES.ACTIVITY.MARK_DONE_ACTION}: ${activity.name}`}
           onClick={() => void onToggleCompletion(activity)}
-          className="relative mr-0 flex h-11 w-11 shrink-0 self-center items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-brand"
+          className="relative inline-flex h-12 w-12 shrink-0 -mr-2 items-center justify-center rounded-full transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-brand"
         >
           {isNext && !activity.is_completed ? (
             <span
               aria-hidden="true"
-              className="absolute inset-1 rounded-full border-2 border-warning motion-safe:animate-check-ping"
+              className="absolute inset-2 rounded-full border-2 border-tertiary/60 motion-safe:animate-ping"
             />
           ) : null}
           <span
-            className={`relative flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors ${
+            className={`relative z-10 inline-flex shrink-0 items-center justify-center rounded-full ${
               activity.is_completed
-                ? 'border-brand bg-brand text-brand-content'
+                ? 'h-6 w-6 bg-brand text-brand-content ring-4 ring-brand/15 shadow-sm'
                 : isNext
-                  ? 'border-warning bg-surface text-warning'
-                  : 'border-surface-muted bg-surface text-content-disabled'
+                  ? 'h-7 w-7 border-[2.5px] border-tertiary bg-tertiary-container/70 ring-4 ring-tertiary/25 shadow-sm'
+                  : 'h-6 w-6 border-2 border-outline bg-surface-container-lowest'
             }`}
           >
             {activity.is_completed ? (
-              <Check className="h-5 w-5 stroke-3" />
+              <Check className="h-4 w-4" />
             ) : null}
           </span>
         </button>

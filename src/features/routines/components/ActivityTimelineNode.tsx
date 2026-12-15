@@ -17,18 +17,12 @@ export function ActivityTimelineNode({
   activityName,
   onSelect,
 }: ActivityTimelineNodeProps) {
-  const nextNodeStyle = isEditMode
-    ? 'border-info/60 bg-info/20'
-    : 'border-warning/60 bg-warning/20';
-
   return (
-    <div className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center">
-      {isNext ? (
+    <div className="relative z-10 flex shrink-0 items-center justify-center">
+      {isNext && !isEditMode ? (
         <span
           aria-hidden="true"
-          className={`absolute inset-0 z-0 rounded-full border-2 ${nextNodeStyle} ${
-            isEditMode ? 'opacity-0' : 'motion-safe:animate-ping'
-          }`}
+          className="absolute inset-0 z-0 rounded-full border-2 border-tertiary/60 motion-safe:animate-ping"
         />
       ) : null}
       {isEditMode ? (
@@ -39,24 +33,24 @@ export function ActivityTimelineNode({
           aria-checked={isSelected}
           aria-label={`Pilih aktivitas ${activityName}`}
           onClick={onSelect}
-          className="absolute left-1/2 top-1/2 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-info"
+          className="relative z-20 flex h-12 w-12 items-center justify-center rounded-full transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-info"
         >
           {isSelected ? (
             <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-info text-info-content">
               <Check className="h-4 w-4 stroke-3" />
             </span>
           ) : (
-            <span className="h-5 w-5 rounded-full border border-info bg-info/10" />
+            <span className="h-6 w-6 rounded-full border-2 border-outline bg-surface-container-lowest" />
           )}
         </button>
       ) : isCompleted ? (
-        <span className="relative z-10 h-4 w-4 rounded-full bg-brand transition-all duration-200" />
+        <span className="h-3.5 w-3.5 shrink-0 rounded-full bg-brand ring-4 ring-brand/15" />
       ) : isNext ? (
-        <span className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-warning bg-warning-soft transition-all duration-200">
-          <span className="h-2 w-2 rounded-full bg-warning" />
+        <span className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-tertiary bg-tertiary-container ring-4 ring-tertiary/25 shadow-sm">
+          <span className="h-2.5 w-2.5 rounded-full bg-tertiary" />
         </span>
       ) : (
-        <span className="relative z-10 h-4 w-4 rounded-full bg-surface-muted transition-all duration-200" />
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-outline" />
       )}
     </div>
   );

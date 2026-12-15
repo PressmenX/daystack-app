@@ -10,16 +10,16 @@
   prefersdark: false;
   color-scheme: "light";
 
-  --color-primary: #047857;
+  --color-primary: #0b7a5a;
   --color-primary-content: #ffffff;
-  --color-secondary: #334155;
+  --color-secondary: #0f172a;
   --color-secondary-content: #ffffff;
   --color-accent: #059669;
   --color-accent-content: #ffffff;
   --color-neutral: #0f172a;
   --color-neutral-content: #ffffff;
   --color-base-100: #ffffff;
-  --color-base-200: #edf2f7;
+  --color-base-200: #eef2f7;
   --color-base-300: #cbd5e1;
   --color-base-content: #0f172a;
   --color-info: #2563eb;
@@ -28,7 +28,7 @@
   --color-success-content: #ffffff;
   --color-warning: #d97706;
   --color-warning-content: #ffffff;
-  --color-error: #dc2626;
+  --color-error: #ba1a1a;
   --color-error-content: #ffffff;
 
   --radius-selector: 1rem;
@@ -42,6 +42,28 @@
 }
 
 @theme {
+  --font-headline: "DM Sans", sans-serif;
+  --font-title: "DM Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-mono: "DM Sans", monospace;
+
+  --color-primary-container: #e3f0ec;
+  --color-on-primary-container: #0f172a;
+  --color-secondary-container: #bfddd3;
+  --color-tertiary: #d97706;
+  --color-on-tertiary: #0f172a;
+  --color-tertiary-container: #fef3c7;
+  --color-on-tertiary-container: #92400e;
+  --color-outline: #94a3b8;
+  --color-outline-variant: #cbd5e1;
+  --color-muted-ink: #5b6b80;
+  --color-badge-next: #b45309;
+  --color-on-badge-next: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f8fafc;
+  --color-surface-variant: #bfddd3;
+
   --color-brand: var(--color-primary);
   --color-brand-content: var(--color-primary-content);
   --color-surface: var(--color-base-100);
@@ -49,14 +71,14 @@
   --color-surface-muted: var(--color-base-300);
   --color-content: var(--color-base-content);
   --color-content-secondary: var(--color-secondary);
-  --color-content-muted: #64748b;
+  --color-content-muted: #5b6b80;
   --color-content-disabled: #94a3b8;
   --color-border: var(--color-base-300);
   --color-danger: var(--color-error);
   --color-danger-content: var(--color-error-content);
   --color-danger-soft: #fff1f2;
-  --color-warning-soft: #fffbf2;
-  --color-warning-foreground: var(--color-warning);
+  --color-warning-soft: #fef3c7;
+  --color-warning-foreground: #92400e;
   --animate-check-ping: check-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
 
   @keyframes check-ping {

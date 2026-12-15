@@ -8,6 +8,7 @@ interface ActivityTimelineItemProps {
   activity: Activity;
   isFirst: boolean;
   isLast: boolean;
+  previousIsCompleted: boolean;
   isNext: boolean;
   isSelected: boolean;
   mode: RoutineWorkspaceMode;
@@ -20,6 +21,7 @@ export function ActivityTimelineItem({
   activity,
   isFirst,
   isLast,
+  previousIsCompleted,
   isNext,
   isSelected,
   mode,
@@ -36,7 +38,13 @@ export function ActivityTimelineItem({
     transition,
     isDragging,
   } = useSortable({ id: activity.id, disabled: !isEditMode });
-  const timelineLineColor = activity.is_completed ? 'bg-brand' : 'bg-surface-muted';
+  const rowBackground = isEditMode
+    ? ''
+    : activity.is_completed
+      ? 'bg-linear-to-r from-transparent via-primary-container/65 to-transparent'
+      : isNext
+        ? 'bg-linear-to-r from-transparent via-tertiary-container/85 to-transparent'
+        : '';
 
   return (
     <li
@@ -45,35 +53,35 @@ export function ActivityTimelineItem({
         transform: CSS.Transform.toString(transform),
         transition,
       }}
-      className={`relative mb-1 flex items-stretch ${
-        isEditMode ? 'gap-2' : 'gap-0'
-      } ${isDragging ? 'z-20' : 'z-10'}`}
+      className={`relative grid grid-cols-[28px_1fr] items-stretch gap-3 ${
+        isDragging ? 'z-20 opacity-50' : 'z-10'
+      } ${rowBackground}`}
     >
-      <div
-        className="relative flex w-6 shrink-0 items-center justify-end"
-      >
-        <div className="relative flex h-full w-6 shrink-0 flex-col items-center">
-          <div
-            className={`w-0.75 flex-1 ${isFirst ? 'bg-transparent' : timelineLineColor} ${
-              isEditMode ? 'opacity-0' : ''
+      <div className="relative flex items-center justify-center">
+        {!isFirst ? (
+          <span
+            aria-hidden="true"
+            className={`absolute left-1/2 top-0 h-1/2 w-0.5 -translate-x-1/2 ${
+              previousIsCompleted ? 'bg-primary' : 'bg-outline-variant'
             }`}
           />
-
-          <ActivityTimelineNode
-            isEditMode={isEditMode}
-            isSelected={isSelected}
-            isCompleted={activity.is_completed}
-            isNext={isNext}
-            activityName={activity.name}
-            onSelect={() => onSelect(activity.id)}
-          />
-
-          <div
-            className={`w-0.75 flex-1 ${isLast ? 'bg-transparent' : timelineLineColor} ${
-              isEditMode ? 'opacity-0' : ''
+        ) : null}
+        {!isLast ? (
+          <span
+            aria-hidden="true"
+            className={`absolute bottom-0 left-1/2 top-1/2 w-0.5 -translate-x-1/2 ${
+              activity.is_completed ? 'bg-primary' : 'bg-outline-variant'
             }`}
           />
-        </div>
+        ) : null}
+        <ActivityTimelineNode
+          isEditMode={isEditMode}
+          isSelected={isSelected}
+          isCompleted={activity.is_completed}
+          isNext={isNext}
+          activityName={activity.name}
+          onSelect={() => onSelect(activity.id)}
+        />
       </div>
 
       <ActivityTimelineCard
@@ -88,16 +96,6 @@ export function ActivityTimelineItem({
         onToggleCompletion={onToggleCompletion}
       />
 
-      {!isLast ? (
-        <span
-          aria-hidden="true"
-          className={`absolute -bottom-1 left-0 flex h-1 w-6 justify-center ${
-            isEditMode ? 'opacity-0' : ''
-          }`}
-        >
-          <span className={`h-full w-0.75 ${timelineLineColor}`} />
-        </span>
-      ) : null}
     </li>
   );
 }
