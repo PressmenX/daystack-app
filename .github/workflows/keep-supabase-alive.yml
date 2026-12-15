@@ -1,0 +1,52 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: '0 1 */4 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Supabase JS
+        run: |
+          npm init -y
+          npm install @supabase/supabase-js
+
+      - name: Ping Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          node <<'NODE'
+          const { createClient } = require('@supabase/supabase-js');
+
+          async function main() {
+            const supabase = createClient(
+              process.env.SUPABASE_URL,
+              process.env.SUPABASE_KEY
+            );
+            const { error } = await supabase.from('activities').select('id').limit(1);
+
+            if (error) {
+              console.error(error);
+              process.exitCode = 1;
+              return;
+            }
+
+            console.log('Ping sukses!');
+          }
+
+          main().catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
