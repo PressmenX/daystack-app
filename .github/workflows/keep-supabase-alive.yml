@@ -19,7 +19,7 @@ jobs:
       - name: Install Supabase JS
         run: |
           npm init -y
-          npm install @supabase/supabase-js
+          npm install --save-exact @supabase/supabase-js@2.119.2
 
       - name: Ping Supabase
         env:
