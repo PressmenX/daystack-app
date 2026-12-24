@@ -27,11 +27,6 @@ export function useRoutineWorkspaceController(userId: string) {
     setClearAllConfirmOpenState(open);
   }
 
-  function openAddModal(): void {
-    setEditingActivity(null);
-    setFormOpen(true);
-  }
-
   function openActivityDetails(activity: Activity): void {
     setEditingActivity(activity);
     setFormOpen(true);
@@ -180,7 +175,6 @@ export function useRoutineWorkspaceController(userId: string) {
       editMode.enterEditMode();
     },
     exitEditMode: editMode.handleExitEditMode,
-    openAddModal,
     openActivityDetails,
     handleFormSubmit,
     handleBulkFormSubmit,

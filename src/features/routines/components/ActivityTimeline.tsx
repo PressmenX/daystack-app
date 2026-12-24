@@ -27,7 +27,6 @@ interface ActivityTimelineProps {
   mode: RoutineWorkspaceMode;
   onEnterEdit: () => void;
   onRetry: () => void;
-  onAdd: () => void;
   onOpenDetails: (activity: Activity) => void;
   onToggleCompletion: (activity: Activity) => Promise<boolean>;
   onSelect: (activityId: string) => void;
@@ -43,7 +42,6 @@ export function ActivityTimeline({
   mode,
   onEnterEdit,
   onRetry,
-  onAdd,
   onOpenDetails,
   onToggleCompletion,
   onSelect,
@@ -67,7 +65,6 @@ export function ActivityTimeline({
         <TimelineActions
           isEditMode={isEditMode}
           onEnterEdit={onEnterEdit}
-          onAdd={onAdd}
         />
       </div>
 
@@ -78,7 +75,7 @@ export function ActivityTimeline({
       ) : null}
 
       {!isLoading && !error && activities.length === 0 ? (
-        <TimelineEmptyState onAddFirst={onAdd} />
+        <TimelineEmptyState />
       ) : null}
 
       {!isLoading && !error && activities.length > 0 ? (
@@ -92,7 +89,7 @@ export function ActivityTimeline({
             items={timelineActivities.map((item) => item.id)}
             strategy={verticalListSortingStrategy}
           >
-            <ol className="relative flex flex-col list-none p-0 pb-24">
+            <ol className="relative flex list-none flex-col p-0">
               {timelineActivities.map((activity, index) => (
                 <ActivityTimelineItem
                   key={activity.id}

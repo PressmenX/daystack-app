@@ -92,11 +92,7 @@ export function TimelineErrorState({ message, onRetry }: ErrorStateProps) {
   );
 }
 
-interface EmptyStateProps {
-  onAddFirst: () => void;
-}
-
-export function TimelineEmptyState({ onAddFirst }: EmptyStateProps) {
+export function TimelineEmptyState() {
   return (
     <div className="flex flex-col items-center rounded-3xl border border-dashed border-surface-muted bg-surface px-6 py-10 text-center">
       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
@@ -109,13 +105,6 @@ export function TimelineEmptyState({ onAddFirst }: EmptyStateProps) {
         Global Routines Anda masih kosong. Tambahkan aktivitas pertama untuk
         menyusun timeline harian.
       </p>
-      <button
-        type="button"
-        onClick={onAddFirst}
-        className="btn mt-5 min-h-11 rounded-xl border-none bg-brand px-5 text-sm font-semibold text-brand-content hover:bg-brand"
-      >
-        Tambah Aktivitas Pertama
-      </button>
     </div>
   );
 }
