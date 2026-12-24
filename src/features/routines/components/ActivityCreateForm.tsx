@@ -1,142 +1,136 @@
-import { Plus } from 'lucide-react';
-import {
-  DndContext,
-  closestCenter,
-} from '@dnd-kit/core';
-import type { DragEndEvent } from '@dnd-kit/core';
-import {
-  SortableContext,
-  verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
-import { useFieldArray, useForm } from 'react-hook-form';
-import { UI_MESSAGES } from '../../../constants/messages';
-import type { ActivityFormValues, BulkActivityFormValues } from '../routine.types';
-import { MAX_ACTIVITIES_PER_FORM } from '../activityFormValidation';
-import { useActivityDragSensors } from '../hooks/useActivityDragSensors';
-import { SortableActivityRow } from './SortableActivityRow';
+import { Plus } from "lucide-react";
+import Placeholder from "@tiptap/extension-placeholder";
+import StarterKit from "@tiptap/starter-kit";
+import { EditorContent, useEditor } from "@tiptap/react";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
+import { MAX_ACTIVITY_NAME_LENGTH } from "../../../constants/appConstants";
+import type { ActivityFormValues } from "../routine.types";
+import { parseTasks } from "../routineUtils";
+import { TaskTimeHighlight } from "../TaskTimeHighlight";
+
+const MAX_EDITOR_HEIGHT = 160;
 
 interface ActivityCreateFormProps {
   isSubmitting: boolean;
   onSubmit: (values: ActivityFormValues[]) => Promise<boolean>;
-  onClose: () => void;
 }
 
 export function ActivityCreateForm({
   isSubmitting,
   onSubmit,
-  onClose,
 }: ActivityCreateFormProps) {
-  const {
-    handleSubmit,
-    control,
-    register,
-    formState: { errors },
-  } = useForm<BulkActivityFormValues>({
-    defaultValues: {
-      activities: [{ name: '', start_time: '' }],
+  const [value, setValue] = useState("");
+  const [error, setError] = useState("");
+  const submitTasksRef = useRef<() => void>(() => {});
+  const editor = useEditor({
+    immediatelyRender: false,
+    extensions: [
+      StarterKit,
+      Placeholder.configure({ placeholder: "Tulis tugas..." }),
+      TaskTimeHighlight,
+    ],
+    content: "",
+    editorProps: {
+      attributes: {
+        "aria-label": "Tugas baru",
+        "aria-multiline": "true",
+        class:
+          "min-h-12 max-h-40 w-full overflow-y-hidden break-words px-3 py-3 font-body text-sm leading-6 text-content outline-none [&_p]:m-0 [&_ul]:my-0 [&_ul]:list-disc [&_ul]:pl-4 [&_li]:my-0 [&_li>p]:m-0 [&_p.is-editor-empty:first-child::before]:pointer-events-none [&_p.is-editor-empty:first-child::before]:float-left [&_p.is-editor-empty:first-child::before]:h-0 [&_p.is-editor-empty:first-child::before]:text-content-muted [&_p.is-editor-empty:first-child::before]:content-[attr(data-placeholder)]",
+      },
+      handleKeyDown: (view, event) => {
+        if (event.key !== "Enter" || event.shiftKey) {
+          return false;
+        }
+
+        const { $from } = view.state.selection;
+        const isInsideBulletList = Array.from(
+          { length: $from.depth + 1 },
+          (_, depth) => $from.node(depth).type.name,
+        ).includes("bulletList");
+        if (isInsideBulletList) {
+          return false;
+        }
+
+        event.preventDefault();
+        submitTasksRef.current();
+        return true;
+      },
+    },
+    onUpdate: ({ editor: updatedEditor }) => {
+      setValue(updatedEditor.getText({ blockSeparator: "\n" }));
+      setError("");
     },
   });
-  const { fields, append, move, remove } = useFieldArray({
-    control,
-    name: 'activities',
-  });
-  const sensors = useActivityDragSensors();
 
-  async function handleFormSubmit(values: BulkActivityFormValues): Promise<void> {
-    const saved = await onSubmit(values.activities);
+  useLayoutEffect(() => {
+    if (!editor) {
+      return;
+    }
+    const editorElement = editor.view.dom as HTMLElement;
+    editorElement.style.height = "auto";
+    const height = Math.min(editorElement.scrollHeight, MAX_EDITOR_HEIGHT);
+    editorElement.style.height = `${height}px`;
+    editorElement.style.overflowY =
+      editorElement.scrollHeight > MAX_EDITOR_HEIGHT ? "auto" : "hidden";
+  }, [editor, value]);
+
+  async function submitTasks(): Promise<void> {
+    if (isSubmitting) {
+      return;
+    }
+    const tasks = parseTasks(value);
+    if (tasks.length === 0) {
+      return;
+    }
+    if (tasks.some((task) => task.title.length > MAX_ACTIVITY_NAME_LENGTH)) {
+      setError(`Judul tugas maksimal ${MAX_ACTIVITY_NAME_LENGTH} karakter.`);
+      return;
+    }
+
+    const values: ActivityFormValues[] = tasks.map((task) => ({
+      name: task.title,
+      start_time: task.time ?? "",
+    }));
+    const saved = await onSubmit(values);
     if (saved) {
-      onClose();
+      editor?.commands.clearContent();
+      editor?.commands.focus();
     }
   }
 
-  function handleDragEnd(event: DragEndEvent): void {
-    if (!event.over || event.active.id === event.over.id) {
-      return;
-    }
-    const activeIndex = fields.findIndex((field) => field.id === event.active.id);
-    const overIndex = fields.findIndex((field) => field.id === event.over?.id);
-    if (activeIndex !== -1 && overIndex !== -1) {
-      move(activeIndex, overIndex);
-    }
+  submitTasksRef.current = () => {
+    void submitTasks();
+  };
+
+  function handleFormSubmit(event: FormEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    void submitTasks();
   }
 
   return (
-    <form
-      onSubmit={handleSubmit(handleFormSubmit)}
-      className="space-y-4"
-      noValidate
-    >
-      <div className="grid grid-cols-[minmax(0,1fr)_6rem_2rem_2rem] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_6.5rem_2.25rem_2.25rem] sm:gap-1.5">
-        <span className="min-w-0 whitespace-nowrap text-xs font-semibold text-content-secondary">
-          {UI_MESSAGES.ACTIVITY.NAME_LABEL}
-        </span>
-        <span
-          className="whitespace-nowrap text-xs font-semibold text-content-secondary"
-          title={UI_MESSAGES.ACTIVITY.START_TIME_LABEL}
-        >
-          {UI_MESSAGES.ACTIVITY.START_TIME_LABEL}
-        </span>
-        <span aria-hidden="true" />
-        <span aria-hidden="true" />
-      </div>
-
-      <DndContext
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        onDragEnd={handleDragEnd}
-      >
-        <SortableContext
-          items={fields.map((field) => field.id)}
-          strategy={verticalListSortingStrategy}
-        >
-          <div className="space-y-2.5">
-            {fields.map((field, index) => (
-              <SortableActivityRow
-                key={field.id}
-                id={field.id}
-                index={index}
-                itemCount={fields.length}
-                register={register}
-                errors={errors}
-                onRemove={remove}
-              />
-            ))}
-          </div>
-        </SortableContext>
-      </DndContext>
-
-      <div className="flex justify-center">
-        <button
-          type="button"
-          onClick={() => append({ name: '', start_time: '' })}
-          disabled={fields.length >= MAX_ACTIVITIES_PER_FORM}
-          aria-label="Tambah aktivitas"
-          className="flex size-8 items-center justify-center rounded-full border border-brand/40 bg-surface text-brand hover:bg-brand/10 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <Plus className="size-5" />
-        </button>
-      </div>
-
-      <div className="modal-action mt-3 flex gap-2.5">
-        <button
-          type="button"
-          onClick={onClose}
-          disabled={isSubmitting}
-          className="btn min-h-11 flex-1 rounded-xl border-border bg-surface text-content-secondary hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {UI_MESSAGES.ACTIVITY.CANCEL}
-        </button>
+    <form onSubmit={handleFormSubmit} className="w-full">
+      <div className="flex items-end gap-2 rounded-2xl border border-border bg-surface px-2 py-2 shadow-lg transition-colors focus-within:border-brand">
+        <div className="relative min-w-0 flex-1">
+          <EditorContent editor={editor} />
+        </div>
         <button
           type="submit"
-          disabled={isSubmitting}
-          className="btn min-h-11 flex-1 rounded-xl border-none bg-neutral text-neutral-content hover:bg-neutral disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={isSubmitting || parseTasks(value).length === 0}
+          aria-label="Tambah tugas"
+          title="Tambah tugas"
+          className="mb-0.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral text-neutral-content transition-colors hover:bg-neutral focus-visible:outline-2 focus-visible:outline-neutral disabled:cursor-not-allowed disabled:opacity-45"
         >
           {isSubmitting ? (
             <span className="loading loading-spinner loading-sm" />
-          ) : null}
-          <span>{isSubmitting ? 'Menambahkan...' : 'Tambah'}</span>
+          ) : (
+            <Plus aria-hidden="true" className="size-5" />
+          )}
         </button>
       </div>
+      {error ? (
+        <p className="mt-2 px-2 text-xs font-medium text-danger">{error}</p>
+      ) : null}
     </form>
   );
 }

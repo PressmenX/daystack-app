@@ -1,9 +1,4 @@
-import {
-  ArrowLeft,
-  Check,
-  MoreVertical,
-  Trash2,
-} from "lucide-react";
+import { ArrowLeft, Check, MoreVertical, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { APP_BRAND_UPPER, APP_VERSION } from "../../../constants/appConstants";
 import type { AuthUser } from "../../../common/common.types";
@@ -83,7 +78,7 @@ export function AppHeader({
 
   return (
     <header>
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 border-b border-outline-variant/40 bg-surface-container-lowest px-2 py-2 shadow-sm">
+      <div className="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 border-b border-outline-variant/40 bg-surface-container-lowest px-2 py-2 shadow-sm">
         {isEditMode ? (
           <div className="flex w-full items-center justify-between">
             <button

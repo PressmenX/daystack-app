@@ -1,22 +1,19 @@
-import type { DragEndEvent } from '@dnd-kit/core';
-import {
-  closestCenter,
-  DndContext,
-} from '@dnd-kit/core';
+import type { DragEndEvent } from "@dnd-kit/core";
+import { closestCenter, DndContext } from "@dnd-kit/core";
 import {
   SortableContext,
   verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
+} from "@dnd-kit/sortable";
 import {
   TimelineEmptyState,
   TimelineErrorState,
   TimelineLoadingState,
-} from './StateView';
-import { UI_MESSAGES } from '../../../constants/messages';
-import type { Activity, RoutineWorkspaceMode } from '../routine.types';
-import { useActivityDragSensors } from '../hooks/useActivityDragSensors';
-import { ActivityTimelineItem } from './ActivityTimelineItem';
-import { TimelineActions } from './TimelineActions';
+} from "./StateView";
+import { UI_MESSAGES } from "../../../constants/messages";
+import type { Activity, RoutineWorkspaceMode } from "../routine.types";
+import { useActivityDragSensors } from "../hooks/useActivityDragSensors";
+import { ActivityTimelineItem } from "./ActivityTimelineItem";
+import { TimelineActions } from "./TimelineActions";
 
 interface ActivityTimelineProps {
   activities: Activity[];
@@ -27,7 +24,6 @@ interface ActivityTimelineProps {
   mode: RoutineWorkspaceMode;
   onEnterEdit: () => void;
   onRetry: () => void;
-  onAdd: () => void;
   onOpenDetails: (activity: Activity) => void;
   onToggleCompletion: (activity: Activity) => Promise<boolean>;
   onSelect: (activityId: string) => void;
@@ -43,14 +39,13 @@ export function ActivityTimeline({
   mode,
   onEnterEdit,
   onRetry,
-  onAdd,
   onOpenDetails,
   onToggleCompletion,
   onSelect,
   onDragEnd,
 }: ActivityTimelineProps) {
   const sensors = useActivityDragSensors();
-  const isEditMode = mode === 'edit';
+  const isEditMode = mode === "edit";
   const timelineActivities = isEditMode ? draftActivities : activities;
   const firstPendingId =
     timelineActivities.find((item) => !item.is_completed)?.id ?? null;
@@ -64,11 +59,7 @@ export function ActivityTimeline({
         <h2 className="font-headline text-sm leading-5 font-semibold text-content lg:hidden">
           Rutinitas Hari Ini
         </h2>
-        <TimelineActions
-          isEditMode={isEditMode}
-          onEnterEdit={onEnterEdit}
-          onAdd={onAdd}
-        />
+        <TimelineActions isEditMode={isEditMode} onEnterEdit={onEnterEdit} />
       </div>
 
       {isLoading ? <TimelineLoadingState isEditMode={isEditMode} /> : null}
@@ -78,7 +69,7 @@ export function ActivityTimeline({
       ) : null}
 
       {!isLoading && !error && activities.length === 0 ? (
-        <TimelineEmptyState onAddFirst={onAdd} />
+        <TimelineEmptyState />
       ) : null}
 
       {!isLoading && !error && activities.length > 0 ? (
@@ -92,7 +83,7 @@ export function ActivityTimeline({
             items={timelineActivities.map((item) => item.id)}
             strategy={verticalListSortingStrategy}
           >
-            <ol className="relative flex flex-col list-none p-0 pb-24">
+            <ol className="relative flex list-none flex-col p-0">
               {timelineActivities.map((activity, index) => (
                 <ActivityTimelineItem
                   key={activity.id}
@@ -114,7 +105,6 @@ export function ActivityTimeline({
           </SortableContext>
         </DndContext>
       ) : null}
-
     </section>
   );
 }

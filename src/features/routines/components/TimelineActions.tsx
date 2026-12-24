@@ -1,21 +1,14 @@
-import { Pencil, Plus } from 'lucide-react';
-import { UI_MESSAGES } from '../../../constants/messages';
-import { useToast } from '../../../common/useToast';
+import { Pencil } from "lucide-react";
 
 interface TimelineActionsProps {
   isEditMode: boolean;
   onEnterEdit: () => void;
-  onAdd: () => void;
 }
 
 export function TimelineActions({
   isEditMode,
   onEnterEdit,
-  onAdd,
 }: TimelineActionsProps) {
-  const { toasts } = useToast();
-  const isToastVisible = toasts.length > 0;
-
   return (
     <>
       <div className="hidden items-center gap-2 lg:flex">
@@ -30,14 +23,6 @@ export function TimelineActions({
             <Pencil className="h-5 w-5" />
           </button>
         ) : null}
-        <button
-          type="button"
-          onClick={onAdd}
-          className="btn min-h-10.5 rounded-xl border-none bg-neutral px-4 text-sm font-semibold text-neutral-content hover:bg-neutral"
-        >
-          <Plus className="h-4 w-4" />
-          <span>Tambah</span>
-        </button>
       </div>
 
       <div className="flex items-center lg:hidden">
@@ -53,22 +38,6 @@ export function TimelineActions({
             <span>Edit</span>
           </button>
         ) : null}
-      </div>
-
-      <div
-        className={`fixed ${
-          isToastVisible ? 'bottom-16' : 'bottom-6'
-        } right-3 z-30 flex w-auto max-w-md flex-col items-end gap-3 transition-all duration-300 ease-out lg:hidden`}
-      >
-        <button
-          type="button"
-          onClick={onAdd}
-          aria-label={UI_MESSAGES.ACTIVITY.ADD_ACTION}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-neutral px-4 py-2 font-label text-xs font-semibold text-neutral-content shadow-md transition-transform hover:opacity-95 active:scale-95"
-        >
-          <Plus className="h-4 w-4 stroke-[2.5]" />
-          <span>Tambah</span>
-        </button>
       </div>
     </>
   );

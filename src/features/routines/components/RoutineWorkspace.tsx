@@ -1,15 +1,17 @@
-import { ChevronUp } from 'lucide-react';
-import { useState } from 'react';
-import type { AuthUser } from '../../../common/common.types';
-import { AppHeader } from './AppHeader';
-import { ConfirmModal } from './ConfirmModal';
-import { formatIndonesianDate } from '../../../common/dateUtils';
-import { useRoutineWorkspaceController } from '../hooks/useRoutineWorkspaceController';
-import { ActivityFormModal } from './ActivityFormModal';
-import { ActivityTimeline } from './ActivityTimeline';
-import { ProgressCard } from './ProgressCard';
+import { ChevronUp } from "lucide-react";
+import { useState } from "react";
+import type { AuthUser } from "../../../common/common.types";
+import { AppHeader } from "./AppHeader";
+import { ConfirmModal } from "./ConfirmModal";
+import { formatIndonesianDate } from "../../../common/dateUtils";
+import { useRoutineWorkspaceController } from "../hooks/useRoutineWorkspaceController";
+import { ActivityCreateForm } from "./ActivityCreateForm";
+import { ActivityFormModal } from "./ActivityFormModal";
+import { ActivityTimeline } from "./ActivityTimeline";
+import { ProgressCard } from "./ProgressCard";
 
-const PROGRESS_VISIBILITY_STORAGE_KEY = 'daystack:global-routines-progress-visible';
+const PROGRESS_VISIBILITY_STORAGE_KEY =
+  "daystack:global-routines-progress-visible";
 
 interface RoutineWorkspaceProps {
   user: AuthUser;
@@ -19,9 +21,13 @@ interface RoutineWorkspaceProps {
 export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
   const controller = useRoutineWorkspaceController(user.id);
   const { routine, mode } = controller;
+  const shouldShowProgress =
+    mode !== "edit" && (routine.isLoading || routine.activities.length > 0);
   const [isProgressVisible, setProgressVisible] = useState(
-    () => window.localStorage.getItem(PROGRESS_VISIBILITY_STORAGE_KEY) !== 'false',
+    () =>
+      window.localStorage.getItem(PROGRESS_VISIBILITY_STORAGE_KEY) !== "false",
   );
+  const isProgressExpanded = isProgressVisible && shouldShowProgress;
 
   function toggleProgressVisibility(): void {
     const nextVisibility = !isProgressVisible;
@@ -42,7 +48,6 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
       mode={mode}
       onEnterEdit={controller.enterEditMode}
       onRetry={() => void routine.reload()}
-      onAdd={controller.openAddModal}
       onOpenDetails={controller.openActivityDetails}
       onToggleCompletion={controller.toggleActivity}
       onSelect={controller.toggleSelection}
@@ -51,7 +56,7 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
   );
 
   return (
-    <div className="min-h-screen bg-surface-subtle pb-24 lg:pb-12">
+    <div className="min-h-screen bg-surface-subtle">
       <div className="mx-auto min-h-screen w-full max-w-md bg-surface-subtle lg:max-w-6xl">
         <div className="sticky top-0 z-100 lg:static">
           <div className="relative">
@@ -59,13 +64,15 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
               dateLabel={formatIndonesianDate()}
               user={user}
               onLogout={onLogout}
-              isEditMode={mode === 'edit'}
+              isEditMode={mode === "edit"}
               selectedCount={controller.selectedIds.size}
               activityCount={routine.activities.length}
               completedCount={routine.progress.completedCount}
               isMutating={routine.isMutating}
               onExitEditMode={() => void controller.exitEditMode()}
-              onCompleteSelected={() => void controller.handleCompleteSelected()}
+              onCompleteSelected={() =>
+                void controller.handleCompleteSelected()
+              }
               onDeleteSelected={() => controller.setBulkDeleteConfirmOpen(true)}
               onCompleteAllActivities={controller.handleCompleteAll}
               onRequestDeleteAll={() => controller.setClearAllConfirmOpen(true)}
@@ -73,62 +80,68 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
                 controller.setDeleteCompletedConfirmOpen(true)
               }
             />
-            <div
-              className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
-                isProgressVisible ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-              }`}
-            >
-              <div
-                aria-hidden={!isProgressVisible}
-                inert={!isProgressVisible}
-                className={`min-h-0 overflow-hidden transition-opacity duration-200 ${
-                  isProgressVisible
-                    ? 'opacity-100'
-                    : 'pointer-events-none opacity-0'
-                }`}
-              >
-                <ProgressCard
-                  idPrefix="mobile-progress"
-                  activities={routine.activities}
-                  progress={routine.progress}
-                  isLoading={routine.isLoading}
-                />
-              </div>
-            </div>
-            <button
-              type="button"
-              aria-label={
-                isProgressVisible
-                  ? 'Sembunyikan progress bar'
-                  : 'Tampilkan progress bar'
-              }
-              aria-expanded={isProgressVisible}
-              onClick={toggleProgressVisibility}
-              className="absolute bottom-px left-1/2 z-20 inline-flex h-5 w-8 -translate-x-1/2 items-center justify-center rounded-full text-content-disabled transition-colors hover:bg-primary-container/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
-            >
-              <ChevronUp
-                aria-hidden="true"
-                className={`h-4 w-4 transition-transform duration-300 ease-out ${
-                  isProgressVisible ? '' : 'rotate-180'
-                }`}
-              />
-            </button>
+            {shouldShowProgress ? (
+              <>
+                <div
+                  className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
+                    isProgressExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div
+                    aria-hidden={!isProgressExpanded}
+                    inert={!isProgressExpanded}
+                    className={`min-h-0 overflow-hidden transition-opacity duration-200 ${
+                      isProgressExpanded
+                        ? "opacity-100"
+                        : "pointer-events-none opacity-0"
+                    }`}
+                  >
+                    <ProgressCard
+                      idPrefix="mobile-progress"
+                      activities={routine.activities}
+                      progress={routine.progress}
+                      isLoading={routine.isLoading}
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  aria-label={
+                    isProgressVisible
+                      ? "Sembunyikan progress bar"
+                      : "Tampilkan progress bar"
+                  }
+                  aria-expanded={isProgressExpanded}
+                  onClick={toggleProgressVisibility}
+                  className="absolute bottom-px left-1/2 z-20 inline-flex h-5 w-8 -translate-x-1/2 items-center justify-center rounded-full text-content-disabled transition-colors hover:bg-primary-container/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+                >
+                  <ChevronUp
+                    aria-hidden="true"
+                    className={`h-4 w-4 transition-transform duration-300 ease-out ${
+                      isProgressExpanded ? "" : "rotate-180"
+                    }`}
+                  />
+                </button>
+              </>
+            ) : null}
           </div>
         </div>
 
-        <main className="mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 lg:px-8 lg:pb-0 lg:pt-8">
+        <main className="mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 lg:px-8 lg:pb-24 lg:pt-8">
           <div
             className={`flex flex-col gap-6 lg:grid lg:items-start ${
-              isProgressVisible
-                ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6'
-                : 'lg:grid-cols-[minmax(0,0fr)_minmax(0,1fr)] lg:gap-0'
+              isProgressExpanded
+                ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6"
+                : "lg:grid-cols-[minmax(0,0fr)_minmax(0,1fr)] lg:gap-0"
             }`}
           >
             <div
-              aria-hidden={!isProgressVisible}
-              inert={!isProgressVisible}
+              aria-hidden={!isProgressExpanded}
+              inert={!isProgressExpanded}
               className={`hidden min-w-0 overflow-clip transition-opacity duration-300 ease-out lg:block ${
-                isProgressVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
+                isProgressExpanded
+                  ? "opacity-100"
+                  : "pointer-events-none opacity-0"
               }`}
             >
               <div className="space-y-5 lg:sticky lg:top-24">
@@ -145,12 +158,22 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
           </div>
         </main>
 
+        {mode !== "edit" ? (
+          <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <div className="pointer-events-auto mx-auto w-full max-w-md lg:max-w-2xl">
+              <ActivityCreateForm
+                isSubmitting={routine.isMutating}
+                onSubmit={controller.handleBulkFormSubmit}
+              />
+            </div>
+          </div>
+        ) : null}
+
         <ActivityFormModal
           open={controller.formOpen}
           editingActivity={controller.editingActivity}
           isSubmitting={routine.isMutating}
           onSubmitValues={controller.handleFormSubmit}
-          onSubmitManyValues={controller.handleBulkFormSubmit}
           onToggleCompletion={controller.toggleActivity}
           onRequestDelete={controller.setDeletingActivity}
           onClose={controller.closeForm}

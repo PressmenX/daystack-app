@@ -1,19 +1,22 @@
-import { useRef, useState } from 'react';
-import { useToast } from '../../../common/useToast';
-import type { Activity, ActivityFormValues } from '../routine.types';
-import { useGlobalRoutine } from './useGlobalRoutine';
-import { useRoutineEditMode } from './useRoutineEditMode';
+import { useRef, useState } from "react";
+import { useToast } from "../../../common/useToast";
+import type { Activity, ActivityFormValues } from "../routine.types";
+import { useGlobalRoutine } from "./useGlobalRoutine";
+import { useRoutineEditMode } from "./useRoutineEditMode";
 
 export function useRoutineWorkspaceController(userId: string) {
   const routine = useGlobalRoutine(userId);
   const { showToast } = useToast();
   const [formOpen, setFormOpen] = useState(false);
   const [editingActivity, setEditingActivity] = useState<Activity | null>(null);
-  const [deletingActivity, setDeletingActivity] = useState<Activity | null>(null);
+  const [deletingActivity, setDeletingActivity] = useState<Activity | null>(
+    null,
+  );
   const [bulkDeleteConfirmOpen, setBulkDeleteConfirmOpen] = useState(false);
   const [clearAllConfirmOpen, setClearAllConfirmOpenState] = useState(false);
   const clearAllConfirmOpenRef = useRef(false);
-  const [deleteCompletedConfirmOpen, setDeleteCompletedConfirmOpen] = useState(false);
+  const [deleteCompletedConfirmOpen, setDeleteCompletedConfirmOpen] =
+    useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const editMode = useRoutineEditMode({
     activities: routine.activities,
@@ -27,24 +30,23 @@ export function useRoutineWorkspaceController(userId: string) {
     setClearAllConfirmOpenState(open);
   }
 
-  function openAddModal(): void {
-    setEditingActivity(null);
-    setFormOpen(true);
-  }
-
   function openActivityDetails(activity: Activity): void {
     setEditingActivity(activity);
     setFormOpen(true);
   }
 
-  async function handleFormSubmit(values: ActivityFormValues): Promise<boolean> {
+  async function handleFormSubmit(
+    values: ActivityFormValues,
+  ): Promise<boolean> {
     if (!editingActivity) {
       return false;
     }
     return routine.updateActivity(editingActivity.id, values);
   }
 
-  async function handleBulkFormSubmit(values: ActivityFormValues[]): Promise<boolean> {
+  async function handleBulkFormSubmit(
+    values: ActivityFormValues[],
+  ): Promise<boolean> {
     return routine.addActivities(values);
   }
 
@@ -80,7 +82,7 @@ export function useRoutineWorkspaceController(userId: string) {
     const result = await routine.completeActivities(activityIds);
     setSelectedIds(new Set(result.failedIds));
     if (activityIds.length > 0 && result.failedIds.length === 0) {
-      showToast('Tugas terpilih ditandai selesai.', 'success');
+      showToast("Tugas terpilih ditandai selesai.", "success");
     }
   }
 
@@ -96,7 +98,7 @@ export function useRoutineWorkspaceController(userId: string) {
       return;
     }
 
-    showToast('Semua tugas ditandai selesai.', 'success');
+    showToast("Semua tugas ditandai selesai.", "success");
     await editMode.handleExitEditMode();
   }
 
@@ -106,7 +108,7 @@ export function useRoutineWorkspaceController(userId: string) {
     setSelectedIds(new Set(result.failedIds));
     setBulkDeleteConfirmOpen(false);
     if (activityIds.length > 0 && result.failedIds.length === 0) {
-      showToast('Tugas terpilih berhasil dihapus.', 'success');
+      showToast("Tugas terpilih berhasil dihapus.", "success");
     }
   }
 
@@ -116,13 +118,13 @@ export function useRoutineWorkspaceController(userId: string) {
     setSelectedIds(new Set(result.failedIds));
 
     const shouldExitEditMode =
-      editMode.mode === 'edit' &&
+      editMode.mode === "edit" &&
       activityIds.length > 0 &&
       result.failedIds.length === 0;
     const modalHistoryBack =
       shouldExitEditMode && clearAllConfirmOpenRef.current
         ? new Promise<void>((resolve) => {
-            window.addEventListener('popstate', () => resolve(), {
+            window.addEventListener("popstate", () => resolve(), {
               once: true,
             });
           })
@@ -137,7 +139,7 @@ export function useRoutineWorkspaceController(userId: string) {
     }
 
     if (activityIds.length > 0 && result.failedIds.length === 0) {
-      showToast('Semua tugas berhasil dihapus.', 'success');
+      showToast("Semua tugas berhasil dihapus.", "success");
     }
   }
 
@@ -156,7 +158,7 @@ export function useRoutineWorkspaceController(userId: string) {
     });
     setDeleteCompletedConfirmOpen(false);
     if (completedIds.length > 0 && result.failedIds.length === 0) {
-      showToast('Tugas yang sudah selesai berhasil dihapus.', 'success');
+      showToast("Tugas yang sudah selesai berhasil dihapus.", "success");
     }
   }
 
@@ -180,7 +182,6 @@ export function useRoutineWorkspaceController(userId: string) {
       editMode.enterEditMode();
     },
     exitEditMode: editMode.handleExitEditMode,
-    openAddModal,
     openActivityDetails,
     handleFormSubmit,
     handleBulkFormSubmit,
