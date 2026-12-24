@@ -1,27 +1,58 @@
-import type { User } from '@supabase/supabase-js';
-import type { AuthUser } from '../../common/common.types';
-import { UI_MESSAGES } from '../../constants/messages';
-import {
-  getSupabaseClient,
-  supabase,
-} from '../../lib/supabase';
+import type { AuthError, User } from "@supabase/supabase-js";
+import type { AuthUser } from "../../common/common.types";
+import { UI_MESSAGES } from "../../constants/messages";
+import { getSupabaseClient, supabase } from "../../lib/supabase";
 import type {
   LoginCredentials,
   RegisterCredentials,
   RegisterResult,
-} from './auth.types';
+} from "./auth.types";
 
 function mapSupabaseUser(user: User): AuthUser {
   const metadataName =
-    typeof user.user_metadata?.name === 'string'
+    typeof user.user_metadata?.name === "string"
       ? user.user_metadata.name.trim()
-      : '';
-  const fallbackName = user.email?.split('@')[0] || 'Pengguna';
+      : "";
+  const fallbackName = user.email?.split("@")[0] || "Pengguna";
   return {
     id: user.id,
-    email: user.email || '',
+    email: user.email || "",
     name: metadataName || fallbackName,
   };
+}
+
+function getLoginErrorMessage(error: AuthError | null): string {
+  if (!error) {
+    return UI_MESSAGES.AUTH.AUTH_FAILED;
+  }
+
+  const errorDetails = `${error.code ?? ""} ${error.message}`;
+  if (
+    error.code === "invalid_credentials" ||
+    /invalid\s+(?:(?:login|user)\s+)?credentials?/i.test(errorDetails)
+  ) {
+    return UI_MESSAGES.AUTH.INVALID_CREDENTIALS;
+  }
+
+  return error.message || UI_MESSAGES.AUTH.AUTH_FAILED;
+}
+
+function getRegisterErrorMessage(error: AuthError | null): string {
+  if (!error) {
+    return UI_MESSAGES.AUTH.AUTH_FAILED;
+  }
+
+  if (
+    error.code === "user_already_exists" ||
+    error.code === "email_exists" ||
+    /user already registered|email (?:already )?(?:exists|is already in use)/i.test(
+      error.message,
+    )
+  ) {
+    return UI_MESSAGES.AUTH.EMAIL_ALREADY_REGISTERED;
+  }
+
+  return error.message || UI_MESSAGES.AUTH.AUTH_FAILED;
 }
 
 export const authService = {
@@ -43,7 +74,7 @@ export const authService = {
       password: credentials.password,
     });
     if (error || !data.user) {
-      throw new Error(error?.message || UI_MESSAGES.AUTH.AUTH_FAILED);
+      throw new Error(getLoginErrorMessage(error));
     }
     if (data.session) {
       const { error: sessionError } = await client.auth.setSession({
@@ -64,15 +95,18 @@ export const authService = {
       password: credentials.password,
       options: {
         data: {
-          name: credentials.name?.trim() || '',
+          name: credentials.name?.trim() || "",
         },
       },
     });
     if (error || !data.user) {
-      throw new Error(error?.message || UI_MESSAGES.AUTH.AUTH_FAILED);
+      throw new Error(getRegisterErrorMessage(error));
+    }
+    if (data.user.identities?.length === 0) {
+      throw new Error(UI_MESSAGES.AUTH.EMAIL_ALREADY_REGISTERED);
     }
     if (!data.session) {
-      return { status: 'confirmation-required' };
+      return { status: "confirmation-required" };
     }
 
     const { error: sessionError } = await client.auth.setSession({
@@ -82,7 +116,7 @@ export const authService = {
     if (sessionError) {
       throw new Error(sessionError.message);
     }
-    return { status: 'authenticated', user: mapSupabaseUser(data.user) };
+    return { status: "authenticated", user: mapSupabaseUser(data.user) };
   },
 
   async logout(): Promise<void> {
