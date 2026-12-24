@@ -1,8 +1,8 @@
-import { X } from 'lucide-react';
-import { UI_MESSAGES } from '../../../constants/messages';
-import { useModalHistory } from '../../../common/useModalHistory';
-import type { Activity, ActivityFormValues } from '../routine.types';
-import { ActivityEditForm } from './ActivityEditForm';
+import { X } from "lucide-react";
+import { UI_MESSAGES } from "../../../constants/messages";
+import { useModalHistory } from "../../../common/useModalHistory";
+import type { Activity, ActivityFormValues } from "../routine.types";
+import { ActivityEditForm } from "./ActivityEditForm";
 
 interface ActivityFormModalProps {
   open: boolean;

@@ -1,22 +1,19 @@
-import type { DragEndEvent } from '@dnd-kit/core';
-import {
-  closestCenter,
-  DndContext,
-} from '@dnd-kit/core';
+import type { DragEndEvent } from "@dnd-kit/core";
+import { closestCenter, DndContext } from "@dnd-kit/core";
 import {
   SortableContext,
   verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
+} from "@dnd-kit/sortable";
 import {
   TimelineEmptyState,
   TimelineErrorState,
   TimelineLoadingState,
-} from './StateView';
-import { UI_MESSAGES } from '../../../constants/messages';
-import type { Activity, RoutineWorkspaceMode } from '../routine.types';
-import { useActivityDragSensors } from '../hooks/useActivityDragSensors';
-import { ActivityTimelineItem } from './ActivityTimelineItem';
-import { TimelineActions } from './TimelineActions';
+} from "./StateView";
+import { UI_MESSAGES } from "../../../constants/messages";
+import type { Activity, RoutineWorkspaceMode } from "../routine.types";
+import { useActivityDragSensors } from "../hooks/useActivityDragSensors";
+import { ActivityTimelineItem } from "./ActivityTimelineItem";
+import { TimelineActions } from "./TimelineActions";
 
 interface ActivityTimelineProps {
   activities: Activity[];
@@ -48,7 +45,7 @@ export function ActivityTimeline({
   onDragEnd,
 }: ActivityTimelineProps) {
   const sensors = useActivityDragSensors();
-  const isEditMode = mode === 'edit';
+  const isEditMode = mode === "edit";
   const timelineActivities = isEditMode ? draftActivities : activities;
   const firstPendingId =
     timelineActivities.find((item) => !item.is_completed)?.id ?? null;
@@ -62,10 +59,7 @@ export function ActivityTimeline({
         <h2 className="font-headline text-sm leading-5 font-semibold text-content lg:hidden">
           Rutinitas Hari Ini
         </h2>
-        <TimelineActions
-          isEditMode={isEditMode}
-          onEnterEdit={onEnterEdit}
-        />
+        <TimelineActions isEditMode={isEditMode} onEnterEdit={onEnterEdit} />
       </div>
 
       {isLoading ? <TimelineLoadingState isEditMode={isEditMode} /> : null}
@@ -111,7 +105,6 @@ export function ActivityTimeline({
           </SortableContext>
         </DndContext>
       ) : null}
-
     </section>
   );
 }

@@ -1,16 +1,17 @@
-import { ChevronUp } from 'lucide-react';
-import { useState } from 'react';
-import type { AuthUser } from '../../../common/common.types';
-import { AppHeader } from './AppHeader';
-import { ConfirmModal } from './ConfirmModal';
-import { formatIndonesianDate } from '../../../common/dateUtils';
-import { useRoutineWorkspaceController } from '../hooks/useRoutineWorkspaceController';
-import { ActivityCreateForm } from './ActivityCreateForm';
-import { ActivityFormModal } from './ActivityFormModal';
-import { ActivityTimeline } from './ActivityTimeline';
-import { ProgressCard } from './ProgressCard';
+import { ChevronUp } from "lucide-react";
+import { useState } from "react";
+import type { AuthUser } from "../../../common/common.types";
+import { AppHeader } from "./AppHeader";
+import { ConfirmModal } from "./ConfirmModal";
+import { formatIndonesianDate } from "../../../common/dateUtils";
+import { useRoutineWorkspaceController } from "../hooks/useRoutineWorkspaceController";
+import { ActivityCreateForm } from "./ActivityCreateForm";
+import { ActivityFormModal } from "./ActivityFormModal";
+import { ActivityTimeline } from "./ActivityTimeline";
+import { ProgressCard } from "./ProgressCard";
 
-const PROGRESS_VISIBILITY_STORAGE_KEY = 'daystack:global-routines-progress-visible';
+const PROGRESS_VISIBILITY_STORAGE_KEY =
+  "daystack:global-routines-progress-visible";
 
 interface RoutineWorkspaceProps {
   user: AuthUser;
@@ -21,9 +22,10 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
   const controller = useRoutineWorkspaceController(user.id);
   const { routine, mode } = controller;
   const shouldShowProgress =
-    mode !== 'edit' && (routine.isLoading || routine.activities.length > 0);
+    mode !== "edit" && (routine.isLoading || routine.activities.length > 0);
   const [isProgressVisible, setProgressVisible] = useState(
-    () => window.localStorage.getItem(PROGRESS_VISIBILITY_STORAGE_KEY) !== 'false',
+    () =>
+      window.localStorage.getItem(PROGRESS_VISIBILITY_STORAGE_KEY) !== "false",
   );
   const isProgressExpanded = isProgressVisible && shouldShowProgress;
 
@@ -62,13 +64,15 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
               dateLabel={formatIndonesianDate()}
               user={user}
               onLogout={onLogout}
-              isEditMode={mode === 'edit'}
+              isEditMode={mode === "edit"}
               selectedCount={controller.selectedIds.size}
               activityCount={routine.activities.length}
               completedCount={routine.progress.completedCount}
               isMutating={routine.isMutating}
               onExitEditMode={() => void controller.exitEditMode()}
-              onCompleteSelected={() => void controller.handleCompleteSelected()}
+              onCompleteSelected={() =>
+                void controller.handleCompleteSelected()
+              }
               onDeleteSelected={() => controller.setBulkDeleteConfirmOpen(true)}
               onCompleteAllActivities={controller.handleCompleteAll}
               onRequestDeleteAll={() => controller.setClearAllConfirmOpen(true)}
@@ -80,7 +84,7 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
               <>
                 <div
                   className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
-                    isProgressExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                    isProgressExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}
                 >
                   <div
@@ -88,8 +92,8 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
                     inert={!isProgressExpanded}
                     className={`min-h-0 overflow-hidden transition-opacity duration-200 ${
                       isProgressExpanded
-                        ? 'opacity-100'
-                        : 'pointer-events-none opacity-0'
+                        ? "opacity-100"
+                        : "pointer-events-none opacity-0"
                     }`}
                   >
                     <ProgressCard
@@ -104,8 +108,8 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
                   type="button"
                   aria-label={
                     isProgressVisible
-                      ? 'Sembunyikan progress bar'
-                      : 'Tampilkan progress bar'
+                      ? "Sembunyikan progress bar"
+                      : "Tampilkan progress bar"
                   }
                   aria-expanded={isProgressExpanded}
                   onClick={toggleProgressVisibility}
@@ -114,7 +118,7 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
                   <ChevronUp
                     aria-hidden="true"
                     className={`h-4 w-4 transition-transform duration-300 ease-out ${
-                      isProgressExpanded ? '' : 'rotate-180'
+                      isProgressExpanded ? "" : "rotate-180"
                     }`}
                   />
                 </button>
@@ -127,15 +131,17 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
           <div
             className={`flex flex-col gap-6 lg:grid lg:items-start ${
               isProgressExpanded
-                ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6'
-                : 'lg:grid-cols-[minmax(0,0fr)_minmax(0,1fr)] lg:gap-0'
+                ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6"
+                : "lg:grid-cols-[minmax(0,0fr)_minmax(0,1fr)] lg:gap-0"
             }`}
           >
             <div
               aria-hidden={!isProgressExpanded}
               inert={!isProgressExpanded}
               className={`hidden min-w-0 overflow-clip transition-opacity duration-300 ease-out lg:block ${
-                isProgressExpanded ? 'opacity-100' : 'pointer-events-none opacity-0'
+                isProgressExpanded
+                  ? "opacity-100"
+                  : "pointer-events-none opacity-0"
               }`}
             >
               <div className="space-y-5 lg:sticky lg:top-24">
@@ -152,7 +158,7 @@ export function RoutineWorkspace({ user, onLogout }: RoutineWorkspaceProps) {
           </div>
         </main>
 
-        {mode !== 'edit' ? (
+        {mode !== "edit" ? (
           <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <div className="pointer-events-auto mx-auto w-full max-w-md lg:max-w-2xl">
               <ActivityCreateForm

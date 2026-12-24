@@ -1,4 +1,4 @@
-import { AlertCircle, ListPlus, RefreshCw } from 'lucide-react';
+import { AlertCircle, ListPlus, RefreshCw } from "lucide-react";
 
 interface LoadingStateProps {
   message?: string;
@@ -6,32 +6,29 @@ interface LoadingStateProps {
 }
 
 export function TimelineLoadingState({
-  message = 'Memuat rutinitas harian...',
+  message = "Memuat rutinitas harian...",
   isEditMode = false,
 }: LoadingStateProps) {
   return (
     <div aria-busy="true" aria-label={message}>
       <ol className="list-none p-0">
         {[0, 1, 2].map((item) => (
-          <li
-            key={item}
-            className="relative mb-1 flex items-stretch gap-0"
-          >
+          <li key={item} className="relative mb-1 flex items-stretch gap-0">
             <div className="relative flex w-6 shrink-0 items-center justify-end">
               <div className="relative flex h-full w-6 shrink-0 flex-col items-center">
                 <div
                   className={`w-0.75 flex-1 ${
-                    item === 0 ? 'bg-transparent' : 'bg-surface-muted'
+                    item === 0 ? "bg-transparent" : "bg-surface-muted"
                   }`}
                 />
                 <div
                   className={`skeleton relative z-10 shrink-0 rounded-full ${
-                    item === 1 ? 'h-5 w-5' : 'h-4 w-4'
+                    item === 1 ? "h-5 w-5" : "h-4 w-4"
                   }`}
                 />
                 <div
                   className={`w-0.75 flex-1 ${
-                    item === 2 ? 'bg-transparent' : 'bg-surface-muted'
+                    item === 2 ? "bg-transparent" : "bg-surface-muted"
                   }`}
                 />
               </div>
@@ -45,7 +42,7 @@ export function TimelineLoadingState({
                   </div>
                   <div
                     className={`skeleton h-4 rounded ${
-                      item === 1 ? 'w-36' : 'w-44'
+                      item === 1 ? "w-36" : "w-44"
                     }`}
                   />
                 </div>
@@ -53,7 +50,7 @@ export function TimelineLoadingState({
               <div className="flex h-11 w-11 shrink-0 self-center items-center justify-center">
                 <div
                   className={`skeleton ${
-                    isEditMode ? 'h-5 w-5 rounded-xl' : 'h-8 w-8 rounded-full'
+                    isEditMode ? "h-5 w-5 rounded-xl" : "h-8 w-8 rounded-full"
                   }`}
                 />
               </div>

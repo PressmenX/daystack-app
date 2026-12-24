@@ -1,4 +1,4 @@
-import { Pencil } from 'lucide-react';
+import { Pencil } from "lucide-react";
 
 interface TimelineActionsProps {
   isEditMode: boolean;
@@ -39,7 +39,6 @@ export function TimelineActions({
           </button>
         ) : null}
       </div>
-
     </>
   );
 }
